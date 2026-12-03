@@ -142,7 +142,7 @@ const shapes = {
       const u = Math.random() * Math.PI * 2;
       const r = radial * 2.3 * (0.96 + Math.random() * 0.08);
       out[i * 3] = Math.cos(u) * r;
-      out[i * 3 + 1] = Math.cos(th) * 2.6 - 0.2;
+      out[i * 3 + 1] = Math.cos(th) * 2.3 - 0.7;
       out[i * 3 + 2] = Math.sin(u) * r;
     }
     return out;

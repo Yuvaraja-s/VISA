@@ -1,8 +1,13 @@
-# VISA Safety Solutions: 3D website
+# VISA Associates: 3D website
 
-Marketing site for an industrial safety products supplier, with interactive 3D throughout. The colour theme and layout follow the reference site (essexengineers.com): primary blue `#086ad8`, deep blue `#002fa6`, soft blue `#e4e8f6`, plus a safety-amber accent.
+Website for **VISA Associates, Coimbatore**: water solutions and safety products ("Delivering Performance Beyond Products"). Content comes from the client's content document and brochure. The layout follows essexengineers.com, and the colours come from the brochure and logo:
 
-**Stack:** HTML, CSS and vanilla JavaScript (ES modules), [Three.js](https://threejs.org) for WebGL, GLSL shaders, and [Vite](https://vitejs.dev) for dev and build. No UI framework, so every page ships complete, crawlable HTML.
+- navy `#0b2a55`
+- blue `#086ad8`
+- sky `#29a8e0`
+- gold accent `#e9a21b`
+
+**Stack:** HTML, CSS and vanilla JavaScript (ES modules), [Three.js](https://threejs.org) for WebGL, GLSL shaders, and [Vite](https://vitejs.dev) for dev and build. There is no UI framework, so every page ships complete, crawlable HTML.
 
 ## Run it
 
@@ -19,62 +24,79 @@ Upload the `dist/` folder to any static host (Netlify, Vercel, cPanel, S3 and so
 
 | Page | What's on it |
 | --- | --- |
-| `index.html` | Hero with liquid shader background and a cursor-following helmet, product range cards, scroll-morph section, about + counters, particle universe, why-us, brands, configurator CTA, quote form |
-| `products.html` | Full catalogue in plain HTML (9 categories) with a sticky category bar |
-| `configurator.html` | 3D product configurator (helmet, extinguisher, gas detector) |
-| `projects.html` | 3D project exploration space plus an accessible project list |
+| `index.html` | Hero with a liquid shader background and a cursor-following water droplet. Intro and stats. "What we offer" (5 solution areas). "How it works" scroll morph. Brand marquee. Particle universe ("Every drop matters."). Why choose us. 3D Studio CTA. Callback CTA. |
+| `about.html` | Who we are, our story, mission, vision, values, partner brands, commitment. |
+| `products.html` | 3D brand showroom (9 brands from the brochure), then brand tables per category: purification, heating, pumps, rainwater, safety. |
+| `configurator.html` | "3D Studio" configurator: RO purifier, water heater, pressure booster pump, safety helmet. |
+| `contact.html` | Address, phone, WhatsApp, email. Enquiry form. Google Map. |
+
+## Logo and favicon
+
+- The header wordmark is an inline SVG symbol (`#i-logo` in `src/partials/svgdefs.html`), redrawn as a vector from the supplied logo image. The gold triangle sits inside the open "A".
+- The favicon uses just the mark: a white "Λ" with the gold triangle on a navy rounded square (`public/favicon.svg`). PNG fallbacks:
+  - `favicon-32.png`
+  - `apple-touch-icon.png` (180 px)
+  - `icon-192.png` and `icon-512.png`, referenced from `site.webmanifest`
+- If the client has the original vector artwork (AI/SVG/PDF), swap it into `#i-logo` for a pixel-exact match.
 
 ## Feature map
 
 | Requested feature | Where |
 | --- | --- |
-| 360° product rotation | Configurator: drag/orbit, auto-spin, rotation slider, ← → keys (`src/three/configurator.js`) |
-| Interactive customisation | Colour swatches + custom colour picker, visor/ear muff toggles, company name printed on the helmet, extinguisher capacity, detector display theme |
-| Dynamic lighting | Studio / Site sunset / Night shift / Torch presets with animated transitions, light-angle slider, cursor-aimed torch |
-| Material & colour switching | Matte / Gloss / Metallic / Pearl finishes on physical materials |
-| Exploded views | Explode button + slider, floating part labels, part highlighting from the list or by clicking the model |
-| Scroll-based transformation | Pinned "Our approach" section: sphere → cube → diamond → helmet morph targets (`src/three/morph.js`) |
-| Liquid distortion | Cursor ripples in the hero shader; SVG displacement on product card hover |
+| 360° product rotation | 3D Studio: drag/orbit, auto-spin, rotation slider, ← → keys (`src/three/configurator.js`) |
+| Interactive customisation | Per product: colour swatches + custom picker. Purifier UV/UF stages and display colour. Heater capacity (10/15/25 L) with a live label. Pump pressure tank toggle. Helmet visor, ear muffs and printed name. |
+| Dynamic lighting | Studio / Site sunset / Night shift / Torch presets, light-angle slider, cursor-aimed torch |
+| Material & colour switching | Matte / Gloss / Metallic / Pearl finishes |
+| Exploded views | Explode button + slider, part labels, part highlighting from the list or by clicking the model |
+| Scroll-based transformation | "How it works": sphere → cube → diamond → water drop (`src/three/morph.js`) |
+| Liquid distortion | Cursor ripples in the hero shader. SVG displacement on card hover. |
 | Custom shader background | Domain-warped noise fluid in brand colours (`src/three/hero.js`) |
-| Page transitions | Three-panel wipe with logo between pages (`src/main.js`, `.page-transition`) |
-| Mouse-responsive 3D object | Hero helmet follows the cursor with eased motion |
-| Interactive particle universe | 14,000 instanced particles forming VISA / shield / helmet / globe, repelled by the cursor (`src/three/particles.js`) |
-| Magnetic navigation | `[data-magnetic]` links and buttons pull toward the cursor |
-| 3D project exploration | Pavilions along a path; drag, scroll, arrow keys or click to travel (`src/three/projects.js`) |
+| Page transitions | Three-panel wipe between pages (`src/main.js`, `.page-transition`) |
+| Mouse-responsive 3D object | Hero water droplet follows the cursor and wobbles |
+| Interactive particle universe | Instanced particles forming VISA / water drop / shield / globe, repelled by the cursor (`src/three/particles.js`) |
+| Magnetic navigation | `[data-magnetic]` links and buttons |
+| 3D project exploration | Brand showroom on the products page: pavilions built from the HTML brand list (`src/three/showroom.js`) |
 
 ## Performance & accessibility
 
-- **Draco-compressed GLB models.** `scripts/build-models.mjs` builds the products from `src/models/products.js` and writes `public/models/*.glb` (30–70 KB each). Part metadata (`part`, `role`, `explode`) travels in glTF node extras.
-- **KTX2/Basis ready.** The loader is wired with `KTX2Loader`, so GLBs with KTX2 textures load as-is. The current models use procedural/canvas textures only. When real product textures arrive, compress them with [gltf-transform](https://gltf-transform.dev/cli) and [KTX-Software](https://github.com/KhronosGroup/KTX-Software):
-  `npx @gltf-transform/cli uastc in.glb out.glb` (or `etc1s` for smaller files).
+- **Draco-compressed GLB models.**
+  - `scripts/build-models.mjs` builds the products from `src/models/products.js` and writes `public/models/*.glb` (30–70 KB each).
+  - Part metadata (`part`, `role`, `explode`) travels in glTF node extras.
+- **KTX2/Basis ready.** The loader is wired with `KTX2Loader`, so GLBs with KTX2 textures load as-is. Compress real textures with `npx @gltf-transform/cli uastc in.glb out.glb`.
 - **Lazy-loaded scenes.** Three.js and each scene load only when their section nears the viewport.
-- **Instanced particles.** The particle system is one instanced draw call, and morphing/repulsion run on the GPU.
-- **Idle rendering stops.** Each scene renders on demand. It stops when nothing is moving, when it is off-screen, or when the tab is hidden.
-- **Mobile / low-power path.** Phones, low-memory devices and Save-Data get a capped pixel ratio, a CSS gradient instead of the shader background, ~3,500 particles, and no shadows or glass transmission. Test with `?quality=low` or `?quality=high`.
-- **`prefers-reduced-motion`.** Disables auto-rotation, drift, cursor easing, page transitions, marquee and counters, and un-pins the morph section (steps become clickable). Test with `?motion=reduce`.
-- **Accessible HTML.** All text, navigation, product data and project data are real HTML. WebGL is decoration plus interaction, and pages still read correctly without it (`.no-webgl` fallbacks).
+- **Instanced particles.** The particle system is one draw call, and its motion runs on the GPU.
+- **Idle rendering stops.** Scenes render on demand. They stop when nothing is moving, when off-screen, or when the tab is hidden.
+- **Mobile / low-power path.** Phones, low-memory devices and Save-Data get:
+  - a capped pixel ratio
+  - a CSS gradient instead of the shader background
+  - fewer particles
+  - no shadows or glass transmission
 
-## Before launch: replace placeholder content
+  Test with `?quality=low` or `?quality=high`.
+- **`prefers-reduced-motion`.** Turns off auto-rotation, drift, page transitions, the marquee and the counters, and un-pins the morph section. Test with `?motion=reduce`.
+- **Accessible HTML.** All text, navigation and product data are real HTML. WebGL adds visuals and interaction only.
 
-- [ ] Phone, email, WhatsApp number and address: `src/partials/header.html`, `src/partials/footer.html`, the quote section in `index.html`, and `data-to` on `#quote-form`
-- [ ] Stats (years, clients, products, brands) in `index.html`
-- [ ] **Projects in `projects.html` are sample content.** Replace them with the client's real case studies (the 3D scene reads from that list automatically).
-- [ ] Brands list: confirm the client is actually authorised to supply each brand shown
-- [ ] Quote form currently opens the visitor's email app (no backend). Connect it to a form service or API if needed.
-- [ ] Optional: swap the procedural models for real product GLBs. Keep the node extras `part`, `role` (`shell | accent | dark | metal | glass | screen | led | decal | label`) and `explode: [x, y, z]` so the configurator features keep working.
+## To confirm with the client before launch
+
+- [ ] Years in business (the stats currently show the Essex Engineers 30+ years figure)
+- [ ] Which safety brands VISA is authorised for (`products.html` safety section has no brand names yet)
+- [ ] Business hours (placeholder comment in `contact.html`)
+- [ ] Social media links
+- [ ] Original logo artwork (see above)
+- [ ] The enquiry form opens the visitor's email app (`sales@visaassociates.com`). Connect it to a form service if needed.
 
 ## Project structure
 
 ```
-index.html, products.html, configurator.html, projects.html
-public/models/*.glb          Draco-compressed product models (generated)
+index.html, about.html, products.html, configurator.html, contact.html
+public/                      favicons, web manifest, models/*.glb (generated)
 scripts/build-models.mjs     procedural models → Draco GLB
 src/main.js                  nav, magnetic links, transitions, reveals, form, lazy scene loader
 src/lib/perf.js              reduced-motion / low-power / WebGL detection
 src/three/core.js            renderer factory + on-demand render loop
 src/three/loadProduct.js     GLTF + Draco + KTX2 loader, materials, explode, canvas textures
-src/three/{hero,morph,particles,configurator,projects}.js   scenes
-src/models/products.js       procedural helmet / extinguisher / gas detector
-src/partials/*.html          shared header, footer, SVG icons (included at build time)
+src/three/{hero,morph,particles,configurator,showroom}.js   scenes
+src/models/products.js       procedural purifier / heater / pump / helmet
+src/partials/*.html          shared head, header, footer, SVG logo + icons
 src/styles/main.css          design system and page styles
 ```

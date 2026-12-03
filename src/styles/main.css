@@ -203,6 +203,11 @@ p { margin: 0 0 1em; }
 
 /* ------------------------------------------------------- category cards */
 .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
+@media (min-width: 1000px) {
+  .cat-grid:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr); }
+  .cat-grid:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
+  .cat-grid:has(> :nth-child(5):last-child) > :nth-child(n + 4) { grid-column: span 3; }
+}
 .cat-card {
   position: relative; display: flex; flex-direction: column; padding: 26px; border-radius: var(--radius);
   background: #fff; border: 1px solid var(--line); overflow: hidden;
