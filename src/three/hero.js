@@ -58,9 +58,9 @@ const bgFragment = /* glsl */ `
 
     // Domain-warped flowing fluid
     float t = uTime * 0.05;
-    vec2 q = vec2(fbm(p * 1.6 + t), fbm(p * 1.6 - t + 4.2));
-    vec2 r = vec2(fbm(p * 1.8 + 2.0 * q + vec2(1.7, 9.2) + t * 1.5), fbm(p * 1.8 + 2.0 * q + vec2(8.3, 2.8) - t));
-    float f = fbm(p * 1.4 + 2.2 * r);
+    vec2 q = vec2(fbm(p * 0.7 + t), fbm(p * 0.7 - t + 4.2));
+    vec2 r = vec2(fbm(p * 0.8 + 1.4 * q + vec2(1.7, 9.2) + t * 1.5), fbm(p * 0.8 + 1.4 * q + vec2(8.3, 2.8) - t));
+    float f = fbm(p * 0.6 + 1.6 * r);
 
     vec3 col = mix(cNight, cDeep, smoothstep(-0.6, 0.4, f));
     col = mix(col, cBlue, smoothstep(0.05, 0.8, f + q.x * 0.4) * 0.85);
@@ -134,6 +134,8 @@ export async function mount(el, { reducedMotion, lowPower }) {
   product.materials.shell.color.set('#f6b500');
   product.materials.shell.clearcoat = 1;
   product.materials.shell.roughness = 0.25;
+  product.parts.get('Face Visor')?.forEach((m) => (m.visible = false));
+  product.parts.get('Chin Strap')?.forEach((m) => (m.visible = false));
 
   const pivot = new THREE.Group();
   pivot.add(product.object);
@@ -147,11 +149,11 @@ export async function mount(el, { reducedMotion, lowPower }) {
     aspect = w / h;
     if (bg) bg.material.uniforms.uAspect.value = aspect;
     const narrow = w < 900;
-    const s = narrow ? 0.85 : Math.min(1.25, 0.9 + (w - 900) / 2000);
+    const s = narrow ? Math.min(0.62, w / 620) : Math.min(1.25, 0.9 + (w - 900) / 2000);
     pivot.scale.setScalar(s);
     // visible half-width at z=0
     const halfW = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * aspect;
-    home.set(narrow ? 0 : halfW * 0.45, narrow ? 1.25 : 0, 0);
+    home.set(narrow ? 0 : halfW * 0.45, narrow ? 1.55 : 0, 0);
     pivot.position.copy(home);
     loop.wake(200);
   });

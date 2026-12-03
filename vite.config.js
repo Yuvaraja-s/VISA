@@ -23,6 +23,8 @@ export default defineConfig({
   plugins: [partials()],
   build: {
     target: 'es2020',
+    // three.js core is ~155 KB gzipped and only loaded lazily with the first 3D scene.
+    chunkSizeWarningLimit: 800,
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),

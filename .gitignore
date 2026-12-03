@@ -1,7 +1,4 @@
 node_modules/
 dist/
-# decoders are copied from node_modules on install/dev/build
-public/draco/
-public/basis/
 .DS_Store
 *.log

@@ -7,8 +7,8 @@ import { reducedMotion, lowPower, finePointer, webgl } from './lib/perf.js';
 /* ------------------------------------------------------------ nav state */
 const here = location.pathname.split('/').pop() || 'index.html';
 document.querySelectorAll('.nav a[href]').forEach((a) => {
-  const target = a.getAttribute('href').split('#')[0] || 'index.html';
-  if (target === here) a.setAttribute('aria-current', 'page');
+  const [target, hash] = a.getAttribute('href').split('#');
+  if (!hash && (target || 'index.html') === here) a.setAttribute('aria-current', 'page');
 });
 
 const header = document.querySelector('.site-header');

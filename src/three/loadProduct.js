@@ -7,14 +7,17 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { BUILDERS } from '../models/products.js';
+import { lowPower } from '../lib/perf.js';
 
 const BASE = import.meta.env.BASE_URL;
 let gltfLoader;
 
 function getLoader(renderer) {
   if (gltfLoader) return gltfLoader;
-  const draco = new DRACOLoader().setDecoderPath(`${BASE}draco/`);
-  const ktx2 = new KTX2Loader().setTranscoderPath(`${BASE}basis/`).detectSupport(renderer);
+  // three r187+ bundles the Draco and Basis decoders and resolves them via import.meta.url,
+  // so Vite emits them as hashed assets that are only fetched on first use.
+  const draco = new DRACOLoader();
+  const ktx2 = new KTX2Loader().detectSupport(renderer);
   gltfLoader = new GLTFLoader().setDRACOLoader(draco).setKTX2Loader(ktx2);
   return gltfLoader;
 }
@@ -50,7 +53,7 @@ export function prepare(root) {
       color: '#d6eeff',
       metalness: 0,
       roughness: 0.04,
-      transmission: 0.9,
+      transmission: lowPower ? 0 : 0.9, // transmission costs an extra render pass
       thickness: 0.05,
       transparent: true,
       opacity: 0.55,

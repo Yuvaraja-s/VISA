@@ -47,11 +47,16 @@ export class Loop {
   }
 
   frame(now) {
-    this.raf = 0;
-    const dt = Math.min((now - this.last) / 1000, 1 / 20);
+    // Keep `raf` truthy while ticking so wake() calls made from inside tick()
+    // (e.g. OrbitControls 'change' events) only extend awakeUntil instead of
+    // starting a second rAF chain.
+    this.raf = -1;
+    // rAF timestamps can predate the performance.now() taken in wake(), so clamp at 0
+    const dt = Math.min(Math.max((now - this.last) / 1000, 0), 1 / 20);
     this.last = now;
     const busy = this.tick(dt, now / 1000);
-    if ((busy || now < this.awakeUntil) && this.inView && !document.hidden) {
+    this.raf = 0;
+    if ((busy || performance.now() < this.awakeUntil) && this.inView && !document.hidden) {
       this.raf = requestAnimationFrame(this.frame);
     }
   }

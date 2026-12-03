@@ -16,7 +16,7 @@ const SHAPES = {
   },
   diamond: (d) => {
     const s = Math.abs(d.x) + Math.abs(d.y) * 0.8 + Math.abs(d.z);
-    return v.copy(d).divideScalar(s).multiplyScalar(1.45 * R);
+    return v.copy(d).divideScalar(s).multiplyScalar(1.2 * R);
   },
   helmet: (d) => {
     if (d.y >= -0.05) {
@@ -82,7 +82,7 @@ export async function mount(el, { reducedMotion, lowPower }) {
   const renderer = createRenderer(canvas);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
-  camera.position.set(0, 0.6, 7.2);
+  camera.position.set(0, 0.6, 8.2);
   camera.lookAt(0, 0, 0);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -98,6 +98,7 @@ export async function mount(el, { reducedMotion, lowPower }) {
   const mesh = new THREE.Mesh(geo, mat);
   const wire = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: '#086ad8', wireframe: true, transparent: true, opacity: 0.08 }));
   wire.scale.setScalar(1.03);
+  wire.morphTargetInfluences = mesh.morphTargetInfluences; // share weights so the wireframe morphs too
   const group = new THREE.Group();
   group.add(mesh, wire);
   scene.add(group);

@@ -369,7 +369,7 @@ p { margin: 0 0 1em; }
 
 /* ----------------------------------------------------- configurator */
 .config-layout { display: grid; grid-template-columns: minmax(0, 1fr) 400px; min-height: calc(100svh - var(--header-h)); background: var(--blue-soft); }
-.config-stage { position: relative; min-height: 520px; background: radial-gradient(70% 70% at 50% 45%, #ffffff, #dfe6f7 70%, #cfd9f0); }
+.config-stage { position: relative; overflow: hidden; min-height: 520px; background: radial-gradient(70% 70% at 50% 45%, #ffffff, #dfe6f7 70%, #cfd9f0); }
 .config-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 .config-stage canvas:active { cursor: grabbing; }
 .stage-hud { position: absolute; left: 20px; top: 20px; right: 20px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; pointer-events: none; z-index: 2; }
@@ -382,7 +382,7 @@ p { margin: 0 0 1em; }
 .stage-hint { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); padding: 8px 16px; border-radius: 999px; background: rgba(3, 26, 74, 0.8); color: #fff; font-size: 0.82rem; font-weight: 600; pointer-events: none; z-index: 2; display: flex; gap: 8px; align-items: center; white-space: nowrap; }
 .stage-loader { position: absolute; inset: 0; display: grid; place-items: center; color: var(--blue-deep); font-weight: 700; z-index: 1; }
 .is-ready .stage-loader { display: none; }
-.hotspots { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.hotspots { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
 .hotspot { position: absolute; left: 0; top: 0; padding: 5px 10px; border-radius: 999px; background: #fff; color: var(--blue-deep); font-size: 0.75rem; font-weight: 800; white-space: nowrap; box-shadow: 0 6px 20px -8px rgba(3, 26, 74, 0.5); opacity: 0; transition: opacity 0.3s; }
 .hotspot::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); margin-right: 6px; }
 .hotspots.is-visible .hotspot { opacity: 1; }
@@ -469,3 +469,4 @@ input[type='range'] { width: 100%; accent-color: var(--blue); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+.no-webgl .explore-nav button { display: none; }

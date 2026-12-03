@@ -73,7 +73,7 @@ export async function mount(el, { reducedMotion, lowPower }) {
 
   const renderer = createRenderer(canvas, { alpha: true });
   renderer.shadowMap.enabled = !lowPower;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap; // soft edges come from shadow.radius
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
@@ -517,7 +517,8 @@ export async function mount(el, { reducedMotion, lowPower }) {
       setExplode(product, state.explode);
       if (appear < 1 && !swapping) appear = Math.min(1, appear + dt * 3);
       const s = appear < 1 ? 1 - Math.pow(1 - appear, 3) : 1;
-      pivot.scale.setScalar(0.001 + s * 0.999);
+      // zoom out a little while exploded so spread-out parts stay in frame
+      pivot.scale.setScalar((0.001 + s * 0.999) * (1 - 0.22 * state.explode));
     }
 
     const controlsMoving = controls.update(dt);

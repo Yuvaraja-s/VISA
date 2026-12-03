@@ -219,8 +219,8 @@ export async function mount(el, { reducedMotion, lowPower }) {
 
   autoResize(renderer, camera, el, (w, h) => {
     const halfW = Math.tan(THREE.MathUtils.degToRad(20)) * camera.position.z * (w / h);
-    group.scale.setScalar(Math.min(1, halfW / 5.2));
-    group.position.y = w < 760 ? 1.6 : 0.9;
+    group.scale.setScalar(Math.min(0.85, halfW / 5.2));
+    group.position.y = w < 760 ? 1.8 : 1.5;
     loop.wake(200);
   });
 
@@ -284,7 +284,7 @@ export async function mount(el, { reducedMotion, lowPower }) {
     if (!reducedMotion) uniforms.uProgress.value = Math.min(progressTarget, uniforms.uProgress.value + dt / 2.2);
     const spin = current === 'helmet' || current === 'globe' ? time * 0.25 : 0;
     group.rotation.y = damp(group.rotation.y, rotTarget + spin, 3, dt);
-    group.rotation.x = current === 'helmet' ? 0.35 : 0;
+    group.rotation.x = current === 'helmet' ? 0.5 : 0;
     renderer.render(scene, camera);
     return uniforms.uProgress.value < progressTarget || Math.abs(uniforms.uForce.value - forceTarget) > 0.01;
   });

@@ -82,7 +82,7 @@ async function build(name, builder) {
   doc.createExtension(KHRMaterialsEmissiveStrength);
   doc.createExtension(KHRDracoMeshCompression).setRequired(true);
 
-  await doc.transform(weld(), dedup(), prune(), draco({ method: 'edgebreaker', quantizePosition: 14, quantizeNormal: 10 }));
+  await doc.transform(weld(), dedup(), prune({ keepAttributes: true }), draco({ method: 'edgebreaker', quantizePosition: 14, quantizeNormal: 10 }));
 
   const io = new NodeIO()
     .registerExtensions([KHRDracoMeshCompression, KHRMaterialsEmissiveStrength])
