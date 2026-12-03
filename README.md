@@ -24,10 +24,10 @@ Upload the `dist/` folder to any static host (Netlify, Vercel, cPanel, S3 and so
 
 | Page | What's on it |
 | --- | --- |
-| `index.html` | Hero with a liquid shader background and a cursor-following water droplet. Intro and stats. "What we offer" (5 solution areas). "How it works" scroll morph. Brand marquee. Particle universe ("Every drop matters."). Why choose us. 3D Studio CTA. Callback CTA. |
+| `index.html` | Hero with a liquid shader background and a cursor-following water droplet. Intro and stats. "What we offer" (5 solution areas). "How it works" scroll morph. Brand marquee. Particle universe ("Every drop matters."). Why choose us. Studio CTA. Callback CTA. |
 | `about.html` | Who we are, our story, mission, vision, values, partner brands, commitment. |
 | `products.html` | 3D brand showroom (9 brands from the brochure), then brand tables per category: purification, heating, pumps, rainwater, safety. |
-| `configurator.html` | "3D Studio" configurator: RO purifier, water heater, pressure booster pump, safety helmet. |
+| `configurator.html` | "Studio" configurator: RO purifier, water heater, pressure booster pump, safety helmet. |
 | `contact.html` | Address, phone, WhatsApp, email. Enquiry form. Google Map. |
 
 ## Logo and favicon
@@ -43,7 +43,7 @@ Upload the `dist/` folder to any static host (Netlify, Vercel, cPanel, S3 and so
 
 | Requested feature | Where |
 | --- | --- |
-| 360° product rotation | 3D Studio: drag/orbit, auto-spin, rotation slider, ← → keys (`src/three/configurator.js`) |
+| 360° product rotation | Studio: drag/orbit, auto-spin, rotation slider, ← → keys (`src/three/configurator.js`) |
 | Interactive customisation | Per product: colour swatches + custom picker. Purifier UV/UF stages and display colour. Heater capacity (10/15/25 L) with a live label. Pump pressure tank toggle. Helmet visor, ear muffs and printed name. |
 | Dynamic lighting | Studio / Site sunset / Night shift / Torch presets, light-angle slider, cursor-aimed torch |
 | Material & colour switching | Matte / Gloss / Metallic / Pearl finishes |
