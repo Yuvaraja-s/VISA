@@ -35,7 +35,7 @@
             </div>
           </div>
 
-          <form class="quote-form" id="quote-form" data-to="sales@visaassociates.com" novalidate data-reveal>
+          <form class="quote-form" id="quote-form" data-to="sales@visaassociates.com" data-wa="919894508987" novalidate data-reveal>
             <h3 id="enquiry-title">Send an enquiry</h3>
             <div class="field"><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" required /></div>
             <div class="field"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" required pattern="[0-9+\s\-]{8,}" /></div>
@@ -53,7 +53,10 @@
               </select>
             </div>
             <div class="field field-full"><label for="q-message">Message</label><textarea id="q-message" name="message" placeholder="Tell us about your home, building or site..."></textarea></div>
-            <div class="field-full"><button class="btn btn-primary" type="submit">Submit Enquiry <svg class="ic"><use href="#i-arrow" /></svg></button></div>
+            <div class="field-full form-actions">
+              <button class="btn btn-primary" type="submit" name="via" value="whatsapp"><svg class="ic"><use href="#i-chat" /></svg> Send on WhatsApp</button>
+              <button class="btn btn-outline" type="submit" name="via" value="email"><svg class="ic"><use href="#i-mail" /></svg> Send by Email</button>
+            </div>
             <p class="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>

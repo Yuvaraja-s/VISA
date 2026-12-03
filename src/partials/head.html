@@ -12,6 +12,7 @@
       /* Critical preloader styles, inlined so the loader paints instantly. */
       .preloader { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #0b2a55; color: #fff; opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s linear 0.45s; }
       .is-preloading .preloader { opacity: 1; visibility: visible; transition: none; }
+      .is-leaving .preloader { opacity: 1; visibility: visible; transition: opacity 0.3s ease; }
       .is-preloading body { overflow: hidden; }
       .preloader-inner { display: grid; justify-items: center; gap: 18px; }
       .preloader-logo { width: 150px; height: 34px; }
@@ -22,10 +23,9 @@
       @media (prefers-reduced-motion: reduce) { .preloader-bar::after { animation: none; width: 100%; } }
     </style>
     <script>
-      // Show the preloader on first arrival only (page transitions already cover in-site navigation).
+      // Branded loader: covers the page until it's ready, and doubles as the page transition.
       // Failsafe: never keep it up longer than 5 s, even if a script fails.
       (function (h) {
-        try { if (sessionStorage.getItem('visa-transition')) return; } catch (e) {}
         h.classList.add('is-preloading');
         setTimeout(function () { h.classList.remove('is-preloading'); }, 5000);
       })(document.documentElement);

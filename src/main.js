@@ -55,33 +55,32 @@ if (finePointer && !reducedMotion) {
 }
 
 /* ------------------------------------------------------ page transitions */
-const overlay = document.querySelector('.page-transition');
-const ENTER_KEY = 'visa-transition';
-
-if (overlay) {
-  if (!reducedMotion && sessionStorage.getItem(ENTER_KEY)) {
-    overlay.classList.add('is-covering');
-    requestAnimationFrame(() => requestAnimationFrame(() => overlay.classList.replace('is-covering', 'is-revealing')));
-    setTimeout(() => overlay.classList.remove('is-revealing'), 1100);
-  }
-  sessionStorage.removeItem(ENTER_KEY);
-
+// Leaving: fade the branded loader in, then navigate. Arriving: the same loader is
+// already up (inline script in <head>) and fades out once the new page is ready.
+if (!reducedMotion) {
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href]');
-    if (!a || reducedMotion || e.defaultPrevented) return;
+    if (!a || e.defaultPrevented) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0 || a.target === '_blank' || a.hasAttribute('download')) return;
     const url = new URL(a.href, location.href);
     if (url.origin !== location.origin || /^(mailto|tel):/.test(a.href)) return;
     if (url.pathname === location.pathname && url.hash) return; // same-page anchor
     e.preventDefault();
-    sessionStorage.setItem(ENTER_KEY, '1');
-    overlay.classList.add('is-leaving');
-    setTimeout(() => (location.href = url.href), 650);
+    document.documentElement.classList.add('is-leaving');
+    setTimeout(() => (location.href = url.href), 320);
   });
-
-  // Back/forward cache restores the page mid-transition – clear it.
-  window.addEventListener('pageshow', (e) => e.persisted && overlay.classList.remove('is-leaving', 'is-covering'));
 }
+// Back/forward cache can restore the page with the loader still showing.
+window.addEventListener('pageshow', (e) => e.persisted && document.documentElement.classList.remove('is-leaving', 'is-preloading'));
+
+/* ---------------------------------------------------------- gesture hints */
+// Icon-only "drag me" hints on 3D scenes; they disappear after the first interaction.
+document.querySelectorAll('.gesture-hint').forEach((hint) => {
+  const area = hint.parentElement;
+  const done = () => hint.classList.add('is-done');
+  ['pointerdown', 'wheel', 'touchstart'].forEach((ev) => area.addEventListener(ev, done, { once: true, passive: true }));
+  if (hint.dataset.keys) addEventListener('keydown', (e) => e.key.startsWith('Arrow') && area.getBoundingClientRect().top < innerHeight && done());
+});
 
 /* --------------------------------------------------------- scroll reveal */
 const revealIO = new IntersectionObserver(
@@ -140,24 +139,40 @@ if (liquid && !reducedMotion) {
 }
 
 /* ------------------------------------------------------------ quote form */
+// No backend: the enquiry is handed to WhatsApp (works on any phone or PC with
+// WhatsApp / WhatsApp Web) or to the visitor's email app.
 const form = document.querySelector('#quote-form');
 if (form) {
   const params = new URLSearchParams(location.search);
   if (params.get('config')) {
-    const msg = form.querySelector('[name="message"]');
-    msg.value = `Configured in 3D: ${params.get('config')}\n`;
+    form.querySelector('[name="message"]').value = `Configured in 3D: ${params.get('config')}\n`;
     form.querySelector('[name="product"]').value = params.get('product') || '';
   }
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!form.reportValidity()) return;
+    const via = e.submitter?.value || 'whatsapp';
     const data = Object.fromEntries(new FormData(form));
-    const body = Object.entries(data)
-      .map(([k, v]) => `${k}: ${v}`)
-      .join('\n');
-    // No backend yet: hand off to the visitor's email client.
-    location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent('Website enquiry – ' + (data.product || 'General'))}&body=${encodeURIComponent(body)}`;
-    form.querySelector('.form-status').textContent = 'Thanks! Your email app should open with the request ready to send.';
+    const select = form.querySelector('[name="product"]');
+    const product = data.product ? select.options[select.selectedIndex].text : 'General enquiry';
+    const lines = [
+      'New enquiry from the VISA Associates website',
+      '',
+      `Name: ${data.name}`,
+      `Phone: ${data.phone}`,
+      data.email && `Email: ${data.email}`,
+      `Interested in: ${product}`,
+      data.message && `\nMessage:\n${data.message.trim()}`,
+    ].filter(Boolean);
+    const text = lines.join('\n');
+    const status = form.querySelector('.form-status');
+    if (via === 'email') {
+      location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent('Website enquiry – ' + product)}&body=${encodeURIComponent(text)}`;
+      status.textContent = "Your email app should open with the enquiry ready to send. If nothing happens, use WhatsApp or call us.";
+    } else {
+      window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      status.textContent = 'WhatsApp opened in a new tab with your enquiry. Just press send.';
+    }
   });
 }
 

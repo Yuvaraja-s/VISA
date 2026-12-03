@@ -211,7 +211,7 @@ export async function mount(el, { reducedMotion, lowPower }) {
   autoResize(renderer, camera, el, (w, h) => {
     const halfW = Math.tan(THREE.MathUtils.degToRad(20)) * camera.position.z * (w / h);
     group.scale.setScalar(Math.min(0.85, halfW / 5.2));
-    group.position.y = w < 760 ? 1.8 : 1.5;
+    group.position.y = w < 480 ? 2.35 : w < 760 ? 1.9 : 1.5;
     loop.wake(200);
   });
 

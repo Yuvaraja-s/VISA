@@ -241,7 +241,7 @@ export async function mount(el, { reducedMotion, lowPower }) {
         m.material = h;
       });
       hint.textContent = name;
-    } else hint.textContent = 'Drag to rotate · Scroll or pinch to zoom · Click a part';
+    } else hint.textContent = '';
     loop.wake(100);
   }
 
@@ -270,7 +270,6 @@ export async function mount(el, { reducedMotion, lowPower }) {
     state.light = l;
     press(null, 'data-light', l);
     el.style.background = LIGHTS[l].bg;
-    if (l === 'torch') hint.textContent = 'Move your cursor to aim the torch';
     loop.wake(reducedMotion ? 50 : 1500);
   }
 
