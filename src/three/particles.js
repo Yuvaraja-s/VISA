@@ -1,5 +1,5 @@
 // Interactive particle universe. Thousands of instanced mini-meshes (one draw
-// call) form text, a shield, a helmet or a globe. Morphing, drift and mouse
+// call) form text, a water drop, a shield or a globe. Morphing, drift and mouse
 // repulsion all run in the vertex shader; the CPU only swaps target buffers.
 
 import * as THREE from 'three';
@@ -129,30 +129,21 @@ const shapes = {
       9,
       0.5,
     ),
-  helmet: (n) => {
+  drop: (n) => {
     const out = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) {
-      const r = Math.random();
-      let x, y, z;
-      if (r < 0.72) {
-        // dome
-        const u = Math.random() * Math.PI * 2;
-        const vv = Math.acos(Math.random());
-        x = Math.sin(vv) * Math.cos(u) * 2;
-        z = Math.sin(vv) * Math.sin(u) * 2.3;
-        y = Math.cos(vv) * 1.7;
-        if (Math.abs(x) < 0.15) y += 0.12;
-      } else {
-        // brim
-        const u = Math.random() * Math.PI * 2;
-        const rr = 2 + Math.random() * 0.45 + Math.max(0, Math.sin(u)) * 0.5;
-        x = Math.cos(u) * rr;
-        z = Math.sin(u) * rr * 1.1;
-        y = (Math.random() - 0.5) * 0.08;
-      }
-      out[i * 3] = x;
-      out[i * 3 + 1] = y - 0.6;
-      out[i * 3 + 2] = z;
+      // uniform-ish on the teardrop surface: random polar angle weighted by radius
+      let th;
+      let radial;
+      do {
+        th = Math.random() * Math.PI;
+        radial = Math.sin(th) * Math.pow(Math.sin(th / 2), 1.1);
+      } while (Math.random() > radial + 0.05);
+      const u = Math.random() * Math.PI * 2;
+      const r = radial * 2.3 * (0.96 + Math.random() * 0.08);
+      out[i * 3] = Math.cos(u) * r;
+      out[i * 3 + 1] = Math.cos(th) * 2.6 - 0.2;
+      out[i * 3 + 2] = Math.sin(u) * r;
     }
     return out;
   },
@@ -209,7 +200,7 @@ export async function mount(el, { reducedMotion, lowPower }) {
     uSize: { value: lowPower ? 0.045 : 0.032 },
     cA: { value: new THREE.Color('#4da3ff') },
     cB: { value: new THREE.Color('#086ad8') },
-    cC: { value: new THREE.Color('#f6b500') },
+    cC: { value: new THREE.Color('#e9a21b') },
   };
   const mesh = new THREE.Mesh(geo, new THREE.ShaderMaterial({ vertexShader: vertex, fragmentShader: fragment, uniforms }));
   mesh.frustumCulled = false;
@@ -228,7 +219,7 @@ export async function mount(el, { reducedMotion, lowPower }) {
   let current = 'text';
   let progressTarget = 1;
   let cycleTimer = 0;
-  const order = ['text', 'shield', 'helmet', 'globe'];
+  const order = ['text', 'drop', 'shield', 'globe'];
 
   function setShape(name, user = false) {
     if (name === current) return;
@@ -282,9 +273,9 @@ export async function mount(el, { reducedMotion, lowPower }) {
     uniforms.uTime.value = time;
     uniforms.uForce.value = damp(uniforms.uForce.value, forceTarget, 5, dt);
     if (!reducedMotion) uniforms.uProgress.value = Math.min(progressTarget, uniforms.uProgress.value + dt / 2.2);
-    const spin = current === 'helmet' || current === 'globe' ? time * 0.25 : 0;
+    const spin = current === 'drop' || current === 'globe' ? time * 0.25 : 0;
     group.rotation.y = damp(group.rotation.y, rotTarget + spin, 3, dt);
-    group.rotation.x = current === 'helmet' ? 0.5 : 0;
+    group.rotation.x = 0;
     renderer.render(scene, camera);
     return uniforms.uProgress.value < progressTarget || Math.abs(uniforms.uForce.value - forceTarget) > 0.01;
   });

@@ -1,5 +1,5 @@
 // Scroll-controlled transformation: one mesh with morph targets
-// sphere → rounded cube → diamond → safety helmet, driven by scroll progress
+// sphere → rounded cube → diamond → water droplet, driven by scroll progress
 // through a pinned section. Colour and finish change with each stage.
 
 import * as THREE from 'three';
@@ -18,26 +18,12 @@ const SHAPES = {
     const s = Math.abs(d.x) + Math.abs(d.y) * 0.8 + Math.abs(d.z);
     return v.copy(d).divideScalar(s).multiplyScalar(1.2 * R);
   },
-  helmet: (d) => {
-    if (d.y >= -0.05) {
-      const ridge = 0.1 * Math.exp(-Math.pow(d.x / 0.09, 2)) * Math.max(d.y, 0);
-      return v.set(d.x, d.y * 0.86 + ridge, d.z * 1.14).multiplyScalar(R);
-    }
-    const t = (-0.05 - d.y) / 0.95;
+  // Teardrop with the tip up: radius = sin(θ)·sin(θ/2)^1.1 along the polar angle θ.
+  drop: (d) => {
+    const th = Math.acos(THREE.MathUtils.clamp(d.y, -1, 1));
     const h = Math.hypot(d.x, d.z) || 1;
-    const hx = d.x / h;
-    const hz = d.z / h;
-    let r;
-    let y;
-    if (t < 0.22) {
-      r = THREE.MathUtils.lerp(1, 1.36, t / 0.22);
-      y = -0.04;
-    } else {
-      r = THREE.MathUtils.lerp(1.36, 0, (t - 0.22) / 0.78);
-      y = -0.1;
-    }
-    const peak = 1 + 0.28 * Math.pow(Math.max(hz, 0), 2) * Math.min(1, t / 0.22 + (t > 0.22 ? 1 : 0));
-    return v.set(hx * r * peak, y, hz * r * peak * 1.14).multiplyScalar(R);
+    const radial = Math.sin(th) * Math.pow(Math.sin(th / 2), 1.1) * 1.05;
+    return v.set((d.x / h) * radial, Math.cos(th) * 1.2, (d.z / h) * radial).multiplyScalar(R);
   },
 };
 
@@ -45,7 +31,7 @@ const STAGES = [
   { color: '#086ad8', rough: 0.25, metal: 0.1 },
   { color: '#002fa6', rough: 0.55, metal: 0.0 },
   { color: '#c9ced6', rough: 0.12, metal: 1.0 },
-  { color: '#f6b500', rough: 0.22, metal: 0.0 },
+  { color: '#29a8e0', rough: 0.08, metal: 0.0 },
 ];
 
 function buildGeometry(segments) {
@@ -89,7 +75,7 @@ export async function mount(el, { reducedMotion, lowPower }) {
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   const key = new THREE.DirectionalLight('#ffffff', 2);
   key.position.set(4, 6, 5);
-  const amber = new THREE.PointLight('#f6b500', 20, 15);
+  const amber = new THREE.PointLight('#e9a21b', 20, 15);
   amber.position.set(-3, -1, 3);
   scene.add(key, amber);
 

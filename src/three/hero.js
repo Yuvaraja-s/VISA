@@ -1,10 +1,9 @@
 // Hero: custom shader background with liquid ripples that follow the cursor,
-// plus a floating helmet (Draco GLB) that tracks the mouse with smooth easing.
+// plus a refractive, gently wobbling water droplet that tracks the mouse.
 
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { createRenderer, Loop, autoResize, damp } from './core.js';
-import { loadProduct, makeBadgeTexture } from './loadProduct.js';
 
 const RIPPLES = 8;
 
@@ -106,7 +105,7 @@ export async function mount(el, { reducedMotion, lowPower }) {
           cNight: { value: new THREE.Color('#031a4a') },
           cDeep: { value: new THREE.Color('#002fa6') },
           cBlue: { value: new THREE.Color('#086ad8') },
-          cAmber: { value: new THREE.Color('#f6b500') },
+          cAmber: { value: new THREE.Color('#e9a21b') },
         },
       }),
     );
@@ -121,25 +120,61 @@ export async function mount(el, { reducedMotion, lowPower }) {
   scene.environmentIntensity = 0.8;
   const key = new THREE.DirectionalLight('#ffffff', 2.4);
   key.position.set(3, 5, 6);
-  const rim = new THREE.PointLight('#f6b500', 30, 20);
+  const rim = new THREE.PointLight('#e9a21b', 30, 20);
   rim.position.set(-4, 1, -2);
   const fill = new THREE.PointLight('#4da3ff', 25, 20);
   fill.position.set(4, -3, 3);
   scene.add(key, rim, fill);
 
-  // ---- product
-  const product = await loadProduct('helmet', renderer);
-  product.materials.decal.map = makeBadgeTexture('VISA', '#002fa6');
-  product.materials.decal.needsUpdate = true;
-  product.materials.shell.color.set('#f6b500');
-  product.materials.shell.clearcoat = 1;
-  product.materials.shell.roughness = 0.25;
-  product.parts.get('Face Visor')?.forEach((m) => (m.visible = false));
-  product.parts.get('Chin Strap')?.forEach((m) => (m.visible = false));
+  // ---- water droplet (teardrop lathe, tip up)
+  const profile = [];
+  for (let i = 0; i <= 64; i++) {
+    const th = Math.PI - (i / 64) * Math.PI; // bottom → tip
+    const radial = Math.sin(th) * Math.pow(Math.sin(th / 2), 1.1);
+    profile.push(new THREE.Vector2(Math.max(radial, 0.0001) * 1.05, Math.cos(th) * 1.25));
+  }
+  const dropGeo = new THREE.LatheGeometry(profile, lowPower ? 48 : 96);
+  const dropMat = lowPower
+    ? new THREE.MeshPhysicalMaterial({ color: '#4fb3ff', roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.85 })
+    : new THREE.MeshPhysicalMaterial({
+        color: '#e6f4ff',
+        roughness: 0.02,
+        transmission: 1,
+        thickness: 1.6,
+        ior: 1.33,
+        attenuationColor: '#2a9df4',
+        attenuationDistance: 1.8,
+        clearcoat: 1,
+        specularIntensity: 1,
+      });
+  // Liquid wobble in the vertex shader.
+  const wobble = { value: 0 };
+  dropMat.onBeforeCompile = (shader) => {
+    shader.uniforms.uWobble = wobble;
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nuniform float uWobble;')
+      .replace(
+        '#include <begin_vertex>',
+        `#include <begin_vertex>
+        float w = sin(position.y * 5.0 + uWobble * 2.2) * 0.035 + sin(position.x * 7.0 - uWobble * 1.7) * 0.02;
+        transformed += normal * w * smoothstep(1.2, 0.2, position.y);`,
+      );
+  };
+  const drop = new THREE.Mesh(dropGeo, dropMat);
+
+  // Small droplets orbiting the main one
+  const orbit = new THREE.Group();
+  const small = new THREE.MeshPhysicalMaterial({ color: '#8fd0ff', roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.9 });
+  for (let i = 0; i < 7; i++) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.06 + (i % 3) * 0.035, 24, 16), small);
+    const a = (i / 7) * Math.PI * 2;
+    m.position.set(Math.cos(a) * 1.75, Math.sin(i * 1.7) * 0.6, Math.sin(a) * 1.75);
+    orbit.add(m);
+  }
+  orbit.rotation.x = 0.35;
 
   const pivot = new THREE.Group();
-  pivot.add(product.object);
-  product.object.rotation.set(0.25, -0.5, 0);
+  pivot.add(drop, orbit);
   scene.add(pivot);
 
   // ---- layout
@@ -208,8 +243,10 @@ export async function mount(el, { reducedMotion, lowPower }) {
     const bob = reducedMotion ? 0 : Math.sin(time * 1.2) * 0.08;
     pivot.position.x = home.x + mouse.x * 0.45;
     pivot.position.y = home.y + mouse.y * 0.3 + bob + scrollP * 1.5;
-    pivot.rotation.y = mouse.x * 0.7 + scrollP * 1.6 + (reducedMotion ? 0 : time * 0.15);
-    pivot.rotation.x = -mouse.y * 0.35 + scrollP * 0.4;
+    pivot.rotation.y = mouse.x * 0.5 + scrollP * 1.2;
+    pivot.rotation.x = -mouse.y * 0.25 + scrollP * 0.3;
+    orbit.rotation.y = reducedMotion ? 0 : time * 0.4;
+    wobble.value = time;
     pivot.rotation.z = -mouse.x * 0.08;
     rim.position.x = -4 + mouse.x * 3;
     fill.position.y = -3 + mouse.y * 3;

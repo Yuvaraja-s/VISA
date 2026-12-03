@@ -148,7 +148,7 @@ export function makeLabelTexture(capacity = '25 L') {
   g.textAlign = 'center';
   g.font = '800 150px Satoshi, Arial, sans-serif';
   g.fillText('VISA', 512, 250);
-  g.fillStyle = '#f7941d';
+  g.fillStyle = '#e9a21b';
   g.fillRect(412, 290, 200, 14);
   g.fillStyle = '#5f6573';
   g.font = '600 52px Satoshi, Arial, sans-serif';
