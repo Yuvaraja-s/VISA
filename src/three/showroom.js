@@ -1,6 +1,6 @@
-// 3D project exploration: projects are pavilions placed along a winding path
-// in a foggy virtual site. Visitors drag, scroll, use arrow keys or click a
-// pavilion to travel. Project data is read from the accessible HTML list.
+// 3D brand showroom: each brand is a pavilion placed along a winding path in a
+// foggy virtual space. Visitors drag, scroll, use arrow keys or click a
+// pavilion to travel. Brand data is read from the HTML list #brand-data.
 
 import * as THREE from 'three';
 import { createRenderer, Loop, autoResize, damp } from './core.js';
@@ -8,7 +8,7 @@ import { createRenderer, Loop, autoResize, damp } from './core.js';
 const SPACING = 10;
 
 function readProjects() {
-  return [...document.querySelectorAll('#project-data > li')].map((li) => ({
+  return [...document.querySelectorAll('#brand-data > li')].map((li) => ({
     tag: li.querySelector('.tag').textContent.trim(),
     title: li.querySelector('h3').textContent.trim(),
     desc: li.querySelector('p').textContent.trim(),
@@ -96,7 +96,7 @@ async function panelTexture(p, i, total) {
 
   g.fillStyle = 'rgba(255,255,255,0.7)';
   g.font = '600 28px Satoshi, Arial, sans-serif';
-  g.fillText(`${String(i + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}  ·  VISA SAFETY`, 380, 590);
+  g.fillText(`${String(i + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}  ·  VISA ASSOCIATES`, 380, 590);
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -139,7 +139,7 @@ export async function mount(el, { reducedMotion, lowPower }) {
   const pathCurve = new THREE.CatmullRomCurve3(stations.map((s) => s.clone().setY(0.02)));
   const path = new THREE.Mesh(
     new THREE.TubeGeometry(pathCurve, 200, 0.05, 6, false),
-    new THREE.MeshBasicMaterial({ color: '#f6b500', transparent: true, opacity: 0.7 }),
+    new THREE.MeshBasicMaterial({ color: '#e9a21b', transparent: true, opacity: 0.7 }),
   );
   scene.add(path);
 

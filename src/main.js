@@ -157,7 +157,7 @@ const scenes = {
   morph: () => import('./three/morph.js'),
   particles: () => import('./three/particles.js'),
   configurator: () => import('./three/configurator.js'),
-  projects: () => import('./three/projects.js'),
+  showroom: () => import('./three/showroom.js'),
 };
 
 const ctx = { reducedMotion, lowPower, finePointer };

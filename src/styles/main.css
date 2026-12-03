@@ -504,3 +504,17 @@ input[type='range'] { width: 100%; accent-color: var(--blue); }
 /* contact */
 .map-section { line-height: 0; }
 .map-section iframe { width: 100%; height: min(460px, 70vh); border: 0; filter: saturate(0.9); }
+
+/* products: brand tables + showroom */
+.table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--line); background: #fff; }
+.brand-table { width: 100%; border-collapse: collapse; font-size: 0.96rem; min-width: 620px; }
+.brand-table th, .brand-table td { padding: 16px 20px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.brand-table thead th { background: var(--blue-soft); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue-deep); }
+.brand-table tbody tr:last-child > * { border-bottom: 0; }
+.brand-table tbody th { font-weight: 800; color: var(--blue-deep); white-space: nowrap; }
+.brand-table tbody th small { display: block; font-weight: 600; color: var(--muted); }
+.brand-table tbody tr { transition: background 0.2s; }
+.brand-table tbody tr:hover { background: #f7f9fe; }
+#showroom { height: min(86svh, 820px); scroll-margin-top: var(--header-h); }
+.explore-card ul { columns: 2; column-gap: 16px; }
+.explore-card h2 { font-size: 1.3rem; }
