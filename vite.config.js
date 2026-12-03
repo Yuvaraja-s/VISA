@@ -20,6 +20,8 @@ const partials = () => ({
 });
 
 export default defineConfig({
+  // Served from a sub-folder on GitHub Pages (/VISA/); root everywhere else.
+  base: process.env.BASE_PATH || '/',
   plugins: [partials()],
   build: {
     target: 'es2020',
