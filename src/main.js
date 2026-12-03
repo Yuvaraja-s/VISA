@@ -1,8 +1,18 @@
 // Site-wide behaviour: navigation, magnetic links, page transitions, scroll
 // reveals, counters, quote form and lazy-loading of the 3D scenes.
 
-import './styles/main.css';
 import { reducedMotion, lowPower, finePointer, webgl } from './lib/perf.js';
+
+/* -------------------------------------------------------------- preloader */
+// Hide once the page and fonts are ready (capped so a slow font CDN never blocks the site).
+{
+  const root = document.documentElement;
+  if (root.classList.contains('is-preloading')) {
+    const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise((r) => addEventListener('load', r, { once: true }));
+    const ready = Promise.all([loaded, document.fonts?.ready]);
+    Promise.race([ready, new Promise((r) => setTimeout(r, 2500))]).then(() => root.classList.remove('is-preloading'));
+  }
+}
 
 /* ------------------------------------------------------------ nav state */
 const here = location.pathname.split('/').pop() || 'index.html';

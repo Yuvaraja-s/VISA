@@ -4,4 +4,29 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
     <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,800&display=swap" />
+    <!-- Linked (not imported from JS) so styles arrive before first paint: no flash of unstyled content. -->
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <style>
+      /* Critical preloader styles, inlined so the loader paints instantly. */
+      .preloader { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #0b2a55; color: #fff; opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s linear 0.45s; }
+      .is-preloading .preloader { opacity: 1; visibility: visible; transition: none; }
+      .is-preloading body { overflow: hidden; }
+      .preloader-inner { display: grid; justify-items: center; gap: 18px; }
+      .preloader-logo { width: 150px; height: 34px; }
+      .preloader-bar { width: 150px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.15); overflow: hidden; }
+      .preloader-bar::after { content: ''; display: block; width: 40%; height: 100%; border-radius: inherit; background: #e9a21b; animation: preload-bar 1.1s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+      .preloader-tag { margin: 0; font: 600 0.68rem/1 'Satoshi', 'Segoe UI', system-ui, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+      @keyframes preload-bar { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+      @media (prefers-reduced-motion: reduce) { .preloader-bar::after { animation: none; width: 100%; } }
+    </style>
+    <script>
+      // Show the preloader on first arrival only (page transitions already cover in-site navigation).
+      // Failsafe: never keep it up longer than 5 s, even if a script fails.
+      (function (h) {
+        try { if (sessionStorage.getItem('visa-transition')) return; } catch (e) {}
+        h.classList.add('is-preloading');
+        setTimeout(function () { h.classList.remove('is-preloading'); }, 5000);
+      })(document.documentElement);
+    </script>

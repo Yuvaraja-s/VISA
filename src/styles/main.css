@@ -227,7 +227,6 @@ p { margin: 0 0 1em; }
 .cat-card p { color: var(--muted); font-size: 0.95rem; flex: 1; }
 .cat-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--blue); font-size: 0.92rem; }
 .cat-link::after { content: ''; position: absolute; inset: 0; }
-.cat-badge { position: absolute; top: 18px; left: 18px; z-index: 1; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: var(--accent); color: var(--ink); }
 
 /* -------------------------------------------------------- scroll morph */
 .morph-section { position: relative; height: 420vh; background: linear-gradient(180deg, #fff, var(--blue-soft) 20%, var(--blue-soft) 80%, #fff); }
@@ -523,3 +522,62 @@ input[type='range'] { width: 100%; accent-color: var(--blue); }
 #showroom { height: min(86svh, 820px); scroll-margin-top: var(--header-h); }
 .explore-card ul { columns: 2; column-gap: 16px; }
 .explore-card h2 { font-size: 1.3rem; }
+
+/* ------------------------------------------------------- 3D scene loaders */
+.morph-scene.is-loading::after,
+.particles-scene.is-loading::after,
+.explore-scene.is-loading::after,
+.stage-loader::before {
+  content: ''; width: 42px; height: 42px; border-radius: 50%;
+  border: 3px solid rgba(41, 168, 224, 0.25); border-top-color: var(--accent);
+  animation: scene-spin 0.8s linear infinite;
+}
+.morph-scene.is-loading::after,
+.particles-scene.is-loading::after,
+.explore-scene.is-loading::after { content: ''; position: absolute; left: 50%; top: 50%; margin: -21px 0 0 -21px; z-index: 1; }
+.stage-loader { gap: 14px; align-content: center; justify-items: center; }
+@keyframes scene-spin { to { transform: rotate(360deg); } }
+
+/* ------------------------------------------------- responsive refinements */
+/* Tablet: CTA bands with two buttons stack so the heading keeps its width. */
+@media (max-width: 960px) {
+  .cta-band { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  /* Top bar: one line only */
+  .topbar { font-size: 0.78rem; }
+  .topbar-inner { min-height: 34px; gap: 10px; }
+  .topbar-badge, .topbar-links a { white-space: nowrap; }
+
+  /* Intro stats: tighter padding so labels don't break word-by-word */
+  .stats { gap: 12px; }
+  .stat { padding: 20px 16px; }
+  .stat span { display: block; font-size: 0.86rem; line-height: 1.35; margin-top: 6px; }
+
+  /* Particle shape switcher: even 2x2 grid instead of a ragged wrapped pill */
+  .shape-switch { display: grid; grid-template-columns: 1fr 1fr; border-radius: 20px; width: 100%; }
+  .shape-switch button { padding: 10px 8px; }
+
+  /* 3D Studio HUD: title on top, tools in a row underneath */
+  .stage-hud { flex-direction: column; left: 14px; right: 14px; top: 14px; gap: 10px; }
+  .stage-tools { justify-content: flex-start; }
+  .stage-tools .tool-btn { padding: 8px 12px; font-size: 0.8rem; }
+  .stage-title p { display: none; }
+  .stage-hint { white-space: normal; text-align: center; font-size: 0.72rem; width: max-content; max-width: calc(100% - 28px); bottom: 12px; padding: 6px 12px; }
+
+  /* Brand tables become stacked cards: brand, products, benefits */
+  .table-wrap { overflow: visible; }
+  .brand-table { min-width: 0; font-size: 0.92rem; }
+  .brand-table thead { display: none; }
+  .brand-table tbody tr { display: grid; gap: 4px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+  .brand-table tbody tr:last-child { border-bottom: 0; }
+  .brand-table th, .brand-table td { padding: 0; border: 0; }
+  .brand-table tbody th small { display: inline; margin-left: 6px; }
+  .brand-table tbody td:last-child { color: var(--muted); font-size: 0.86rem; }
+}
+
+@media (max-width: 380px) {
+  .topbar-badge { display: none; }
+  .topbar-inner { justify-content: center; }
+}
