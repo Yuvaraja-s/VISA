@@ -1,0 +1,35 @@
+import { defineConfig } from 'vite';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+// Tiny partials plugin: <!-- @include header --> pulls in src/partials/header.html
+// so every page ships real, crawlable HTML for its navigation and footer.
+const partials = () => ({
+  name: 'html-partials',
+  transformIndexHtml: {
+    order: 'pre',
+    handler(html) {
+      return html.replace(/<!--\s*@include\s+([\w-]+)\s*-->/g, (_, name) =>
+        readFileSync(resolve(__dirname, `src/partials/${name}.html`), 'utf8'),
+      );
+    },
+  },
+  handleHotUpdate({ file, server }) {
+    if (file.includes('partials')) server.ws.send({ type: 'full-reload' });
+  },
+});
+
+export default defineConfig({
+  plugins: [partials()],
+  build: {
+    target: 'es2020',
+    rollupOptions: {
+      input: {
+        main: resolve(__dirname, 'index.html'),
+        products: resolve(__dirname, 'products.html'),
+        configurator: resolve(__dirname, 'configurator.html'),
+        projects: resolve(__dirname, 'projects.html'),
+      },
+    },
+  },
+});
