@@ -146,7 +146,7 @@ if (form) {
       .map(([k, v]) => `${k}: ${v}`)
       .join('\n');
     // No backend yet: hand off to the visitor's email client.
-    location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent('Quote request – ' + (data.product || 'Safety products'))}&body=${encodeURIComponent(body)}`;
+    location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent('Website enquiry – ' + (data.product || 'General'))}&body=${encodeURIComponent(body)}`;
     form.querySelector('.form-status').textContent = 'Thanks! Your email app should open with the request ready to send.';
   });
 }
