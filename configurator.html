@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>3D Product Configurator | VISA Safety Solutions</title>
-    <meta name="description" content="Rotate safety products 360°, switch colours and finishes, change the lighting, explode them into components and add your company name. Then request a quote for the exact spec." />
+    <title>3D Studio | Water Purifiers, Heaters, Pumps &amp; Safety | VISA Associates</title>
+    <meta name="description" content="Explore water purifiers, water heaters, booster pumps and safety helmets in 3D. Rotate 360°, switch colours and finishes, see every component in an exploded view and request a quote." />
     <meta name="theme-color" content="#002fa6" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://api.fontshare.com" />
@@ -18,8 +18,8 @@
       <section class="config-stage" data-scene="configurator" aria-label="3D product viewer">
         <div class="stage-hud">
           <div class="stage-title">
-            <h1 id="product-name">Safety Helmet</h1>
-            <p id="product-desc">HDPE shell with 6-point suspension, visor and ear muffs.</p>
+            <h1 id="product-name">RO Water Purifier</h1>
+            <p id="product-desc">Wall-mount RO + UV + UF purifier with TDS control and smart display.</p>
           </div>
           <div class="stage-tools">
             <button class="tool-btn" type="button" id="btn-rotate" aria-pressed="true"><svg class="ic"><use href="#i-cube" /></svg> 360° spin</button>
@@ -33,14 +33,15 @@
       </section>
 
       <aside class="config-panel" aria-label="Customise product">
-        <noscript><p>The configurator needs JavaScript. You can still <a href="products.html">browse all products</a> or <a href="index.html#quote">request a quote</a>.</p></noscript>
+        <noscript><p>The configurator needs JavaScript. You can still <a href="products.html">browse all products</a> or <a href="contact.html#enquiry">request a quote</a>.</p></noscript>
 
         <div class="panel-block">
           <h2>Product</h2>
           <div class="seg" role="group" aria-label="Product">
-            <button type="button" data-product="helmet" aria-pressed="true"><svg aria-hidden="true"><use href="#i-helmet" /></svg>Helmet</button>
-            <button type="button" data-product="extinguisher" aria-pressed="false"><svg aria-hidden="true"><use href="#i-fire" /></svg>Extinguisher</button>
-            <button type="button" data-product="detector" aria-pressed="false"><svg aria-hidden="true"><use href="#i-gas" /></svg>Gas detector</button>
+            <button type="button" data-product="purifier" aria-pressed="true"><svg aria-hidden="true"><use href="#i-drop" /></svg>Purifier</button>
+            <button type="button" data-product="heater" aria-pressed="false"><svg aria-hidden="true"><use href="#i-heater" /></svg>Heater</button>
+            <button type="button" data-product="pump" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pump" /></svg>Pump</button>
+            <button type="button" data-product="helmet" aria-pressed="false"><svg aria-hidden="true"><use href="#i-helmet" /></svg>Helmet</button>
           </div>
         </div>
 
@@ -82,7 +83,40 @@
           <ul class="parts-list" id="parts" aria-label="Components" style="margin-top: 12px"></ul>
         </div>
 
-        <div class="panel-block" data-for="helmet">
+        <div class="panel-block" data-for="purifier">
+          <h2>Purification stages</h2>
+          <label class="switch-row">RO membrane <small style="color: var(--muted)">always on</small></label>
+          <label class="switch-row">UV lamp <span class="switch"><input type="checkbox" id="opt-uv" checked /><span></span></span></label>
+          <label class="switch-row">UF cartridge <span class="switch"><input type="checkbox" id="opt-uf" checked /><span></span></span></label>
+          <h2 style="margin-top: 14px">Display colour</h2>
+          <div class="seg" role="group" aria-label="Display colour">
+            <button type="button" data-screen="#29a8e0" aria-pressed="true">Aqua</button>
+            <button type="button" data-screen="#19c37d" aria-pressed="false">Green</button>
+            <button type="button" data-screen="#f7941d" aria-pressed="false">Orange</button>
+          </div>
+        </div>
+
+        <div class="panel-block is-hidden" data-for="heater">
+          <h2>Capacity</h2>
+          <div class="seg" role="group" aria-label="Capacity">
+            <button type="button" data-capacity="10" aria-pressed="false">10 L</button>
+            <button type="button" data-capacity="15" aria-pressed="false">15 L</button>
+            <button type="button" data-capacity="25" aria-pressed="true">25 L</button>
+          </div>
+        </div>
+
+        <div class="panel-block is-hidden" data-for="pump">
+          <h2>Options</h2>
+          <label class="switch-row">Pressure tank <span class="switch"><input type="checkbox" id="opt-tank" checked /><span></span></span></label>
+          <h2 style="margin-top: 14px">Controller display</h2>
+          <div class="seg" role="group" aria-label="Display colour">
+            <button type="button" data-screen="#29a8e0" aria-pressed="true">Aqua</button>
+            <button type="button" data-screen="#19c37d" aria-pressed="false">Green</button>
+            <button type="button" data-screen="#f7941d" aria-pressed="false">Orange</button>
+          </div>
+        </div>
+
+        <div class="panel-block is-hidden" data-for="helmet">
           <h2>Options</h2>
           <label class="switch-row">Face visor <span class="switch"><input type="checkbox" id="opt-visor" checked /><span></span></span></label>
           <label class="switch-row">Ear muffs <span class="switch"><input type="checkbox" id="opt-muffs" checked /><span></span></span></label>
@@ -90,29 +124,10 @@
           <input class="text-input" id="opt-text" maxlength="14" value="VISA" autocomplete="off" />
         </div>
 
-        <div class="panel-block is-hidden" data-for="extinguisher">
-          <h2>Capacity</h2>
-          <div class="seg" role="group" aria-label="Capacity">
-            <button type="button" data-capacity="2" aria-pressed="false">2 kg</button>
-            <button type="button" data-capacity="4" aria-pressed="false">4 kg</button>
-            <button type="button" data-capacity="6" aria-pressed="true">6 kg</button>
-            <button type="button" data-capacity="9" aria-pressed="false">9 kg</button>
-          </div>
-        </div>
-
-        <div class="panel-block is-hidden" data-for="detector">
-          <h2>Display theme</h2>
-          <div class="seg" role="group" aria-label="Display theme">
-            <button type="button" data-screen="#19c37d" aria-pressed="true">Green</button>
-            <button type="button" data-screen="#f6b500" aria-pressed="false">Amber</button>
-            <button type="button" data-screen="#4da3ff" aria-pressed="false">Blue</button>
-          </div>
-        </div>
-
         <div class="summary" aria-live="polite">
           <dl id="summary"></dl>
         </div>
-        <a class="btn btn-primary" id="quote-link" href="index.html#quote">Request a quote for this spec <svg class="ic"><use href="#i-arrow" /></svg></a>
+        <a class="btn btn-primary" id="quote-link" href="contact.html#enquiry">Get a free quote for this spec <svg class="ic"><use href="#i-arrow" /></svg></a>
       </aside>
     </main>
 

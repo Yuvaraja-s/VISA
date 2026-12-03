@@ -3,7 +3,8 @@
 //  - colour + material finish switching
 //  - dynamic lighting presets, light angle, cursor-driven "torch"
 //  - exploded view with part labels and part highlighting
-//  - product-specific customisation (visor, ear muffs, company name, capacity, display)
+//  - product-specific customisation (purification stages, heater capacity, pressure tank,
+//    display colour, helmet visor / ear muffs / company name)
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -12,6 +13,36 @@ import { createRenderer, Loop, autoResize, damp } from './core.js';
 import { loadProduct, setExplode, makeBadgeTexture, makeLabelTexture } from './loadProduct.js';
 
 const PRODUCTS = {
+  purifier: {
+    name: 'RO Water Purifier',
+    desc: 'Wall-mount RO + UV + UF purifier with TDS control and smart display.',
+    colors: [
+      ['Pearl White', '#f4f5f7'],
+      ['Midnight Black', '#1c1f26'],
+      ['Ocean Blue', '#086ad8'],
+      ['Silver', '#c3c8d0'],
+    ],
+  },
+  heater: {
+    name: 'Storage Water Heater',
+    desc: '5-star electric water heater with inner tank, heating element and magnesium anode.',
+    colors: [
+      ['Classic White', '#f4f5f7'],
+      ['Ivory', '#efe6d2'],
+      ['Graphite', '#5b6372'],
+      ['VISA Blue', '#086ad8'],
+    ],
+  },
+  pump: {
+    name: 'Pressure Booster Pump',
+    desc: 'Smart booster pump with pressure tank, dry-run protection and a quiet motor.',
+    colors: [
+      ['Pump Blue', '#0b5cad'],
+      ['Signal Red', '#c8102e'],
+      ['Forest Green', '#1f7a4d'],
+      ['Graphite', '#2b313c'],
+    ],
+  },
   helmet: {
     name: 'Safety Helmet',
     desc: 'HDPE shell with 6-point suspension, visor and ear muffs.',
@@ -22,27 +53,6 @@ const PRODUCTS = {
       ['Signal Red', '#d93025'],
       ['VISA Blue', '#086ad8'],
       ['Site Green', '#1f9d55'],
-    ],
-  },
-  extinguisher: {
-    name: 'Fire Extinguisher',
-    desc: 'Stored-pressure ABC dry powder extinguisher with gauge and hose.',
-    colors: [
-      ['Fire Red', '#c8102e'],
-      ['Foam Cream', '#e8d8a8'],
-      ['CO₂ Black', '#1d2430'],
-      ['Water Blue', '#086ad8'],
-      ['Steel', '#b8bec8'],
-    ],
-  },
-  detector: {
-    name: 'Multi-Gas Detector',
-    desc: 'Portable 4-gas monitor with alarm bar, rubber bumpers and belt clip.',
-    colors: [
-      ['Safety Yellow', '#f6b500'],
-      ['Hi-Vis Orange', '#ff6a13'],
-      ['Graphite', '#2b313c'],
-      ['VISA Blue', '#086ad8'],
     ],
   },
 };
@@ -124,7 +134,7 @@ export async function mount(el, { reducedMotion, lowPower }) {
   // ---- state
   const params = new URLSearchParams(location.search);
   const state = {
-    product: PRODUCTS[params.get('product')] ? params.get('product') : 'helmet',
+    product: PRODUCTS[params.get('product')] ? params.get('product') : 'purifier',
     color: null,
     colorName: '',
     finish: 'gloss',
@@ -136,8 +146,11 @@ export async function mount(el, { reducedMotion, lowPower }) {
     visor: true,
     muffs: true,
     text: 'VISA',
-    capacity: 6,
-    screen: '#19c37d',
+    capacity: 25,
+    screen: '#29a8e0',
+    uv: true,
+    uf: true,
+    tank: true,
   };
   let product = null;
   let swapping = false;
@@ -287,15 +300,24 @@ export async function mount(el, { reducedMotion, lowPower }) {
       vis('Face Visor', state.visor);
       vis('Ear Muffs', state.muffs);
     }
-    if (state.product === 'extinguisher') {
-      const s = { 2: 0.72, 4: 0.86, 6: 1, 9: 1.14 }[state.capacity];
+    if (state.product === 'purifier') {
+      vis('UV Lamp', state.uv);
+      vis('UF Cartridge', state.uf);
+    }
+    if (state.product === 'pump') vis('Pressure Tank', state.tank);
+    if (state.product === 'heater') {
+      const s = { 10: 0.78, 15: 0.88, 25: 1 }[state.capacity];
+      const old = product.materials.label.map;
+      product.materials.label.map = makeLabelTexture(`${state.capacity} L`);
+      product.materials.label.needsUpdate = true;
+      old?.dispose();
       product.object.scale.y = product.baseScale * s;
       product.object.scale.x = product.object.scale.z = product.baseScale * (0.9 + s * 0.1);
       setExplode(product, 0);
       ground.position.y = new THREE.Box3().setFromObject(product.object).min.y - 0.02;
       setExplode(product, state.explode);
     }
-    if (state.product === 'detector') product.materials.screen.emissive.set(state.screen);
+    if (state.product === 'purifier' || state.product === 'pump') product.materials.screen.emissive.set(state.screen);
     summary();
     loop.wake(100);
   }
@@ -310,11 +332,15 @@ export async function mount(el, { reducedMotion, lowPower }) {
     if (state.product === 'helmet') {
       rows.push(['Visor', state.visor ? 'Yes' : 'No'], ['Ear muffs', state.muffs ? 'Yes' : 'No'], ['Shell text', state.text || 'None']);
     }
-    if (state.product === 'extinguisher') rows.push(['Capacity', `${state.capacity} kg`]);
-    if (state.product === 'detector') rows.push(['Display', $(`[data-screen="${state.screen}"]`)?.textContent || '']);
+    const display = () => $(`[data-screen="${state.screen}"]`)?.textContent || '';
+    if (state.product === 'purifier') {
+      rows.push(['Purification', ['RO', state.uv && 'UV', state.uf && 'UF'].filter(Boolean).join(' + ')], ['Display', display()]);
+    }
+    if (state.product === 'heater') rows.push(['Capacity', `${state.capacity} litres`]);
+    if (state.product === 'pump') rows.push(['Pressure tank', state.tank ? 'Yes' : 'No'], ['Display', display()]);
     $('#summary').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${String(v).replace(/</g, '&lt;')}</dd>`).join('');
     const spec = rows.map(([k, v]) => `${k}: ${v}`).join(', ');
-    $('#quote-link').href = `index.html?product=${state.product}&config=${encodeURIComponent(spec)}#quote`;
+    $('#quote-link').href = `contact.html?product=${state.product}&config=${encodeURIComponent(spec)}#enquiry`;
   }
 
   // ---- product loading / switching
@@ -349,10 +375,6 @@ export async function mount(el, { reducedMotion, lowPower }) {
     el.classList.remove('is-ready');
     product = await loadProduct(name, renderer);
     product.baseScale = product.object.scale.x;
-    if (name === 'extinguisher') {
-      product.materials.label.map = makeLabelTexture();
-      product.materials.label.needsUpdate = true;
-    }
     pivot.add(product.object);
     el.classList.add('is-ready');
 
@@ -388,6 +410,9 @@ export async function mount(el, { reducedMotion, lowPower }) {
       applyOptions();
     }),
   );
+  $('#opt-uv').addEventListener('change', (e) => ((state.uv = e.target.checked), applyOptions()));
+  $('#opt-uf').addEventListener('change', (e) => ((state.uf = e.target.checked), applyOptions()));
+  $('#opt-tank').addEventListener('change', (e) => ((state.tank = e.target.checked), applyOptions()));
   $('#opt-visor').addEventListener('change', (e) => ((state.visor = e.target.checked), applyOptions()));
   $('#opt-muffs').addEventListener('change', (e) => ((state.muffs = e.target.checked), applyOptions()));
   $('#opt-text').addEventListener('input', (e) => {

@@ -63,7 +63,12 @@ export function prepare(root) {
     screen: new THREE.MeshStandardMaterial({ color: '#06120c', emissive: '#19c37d', emissiveIntensity: 0.9, roughness: 0.2 }),
     led: new THREE.MeshStandardMaterial({ color: '#ff3b30', emissive: '#ff3b30', emissiveIntensity: 1.2, roughness: 0.3 }),
     decal: new THREE.MeshStandardMaterial({ transparent: true, opacity: 1, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false }),
-    label: new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.6, side: THREE.DoubleSide }),
+    label: new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.45, side: THREE.DoubleSide }),
+    blue: new THREE.MeshPhysicalMaterial({ color: '#086ad8', roughness: 0.3, clearcoat: 0.6 }),
+    copper: new THREE.MeshStandardMaterial({ color: '#c27a4a', metalness: 1, roughness: 0.32 }),
+    heat: new THREE.MeshStandardMaterial({ color: '#ff6a13', emissive: '#ff4d00', emissiveIntensity: 1.4, roughness: 0.4 }),
+    uv: new THREE.MeshStandardMaterial({ color: '#b9a6ff', emissive: '#7c4dff', emissiveIntensity: 2, roughness: 0.2 }),
+    filter: new THREE.MeshPhysicalMaterial({ color: '#eef3fa', roughness: 0.45, clearcoat: 0.4 }),
   };
 
   const parts = new Map();
@@ -128,25 +133,34 @@ export function makeBadgeTexture(text = 'VISA', color = '#086ad8') {
   return tex;
 }
 
-// Canvas texture for extinguisher instruction label.
-export function makeLabelTexture() {
+// Canvas texture for the water heater's front control panel.
+export function makeLabelTexture(capacity = '25 L') {
   const c = document.createElement('canvas');
   c.width = 1024;
-  c.height = 256;
+  c.height = 840;
   const g = c.getContext('2d');
-  g.fillStyle = '#ffffff';
-  g.fillRect(0, 0, 1024, 256);
-  g.fillStyle = '#262626';
-  g.font = '800 64px Satoshi, Arial, sans-serif';
+  const grad = g.createLinearGradient(0, 0, 0, 840);
+  grad.addColorStop(0, '#ffffff');
+  grad.addColorStop(1, '#e9eef7');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 1024, 840);
+  g.fillStyle = '#0a2a66';
   g.textAlign = 'center';
-  g.fillText('FIRE EXTINGUISHER', 768, 110);
-  g.font = '600 34px Satoshi, Arial, sans-serif';
-  g.fillText('ABC DRY POWDER · 6 KG', 768, 165);
+  g.font = '800 150px Satoshi, Arial, sans-serif';
+  g.fillText('VISA', 512, 250);
+  g.fillStyle = '#f7941d';
+  g.fillRect(412, 290, 200, 14);
+  g.fillStyle = '#5f6573';
+  g.font = '600 52px Satoshi, Arial, sans-serif';
+  g.fillText('STORAGE WATER HEATER', 512, 420);
   g.fillStyle = '#086ad8';
-  g.fillRect(560, 190, 416, 10);
+  g.font = '800 96px Satoshi, Arial, sans-serif';
+  g.fillText(capacity, 512, 560);
+  g.fillStyle = '#5f6573';
+  g.font = '600 44px Satoshi, Arial, sans-serif';
+  g.fillText('5 ★ ENERGY EFFICIENT', 512, 680);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.offset.x = 0.75; // centre the text block (u=0.75) on the front of the cylinder (u=0)
+  tex.anisotropy = 4;
   return tex;
 }

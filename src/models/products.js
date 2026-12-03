@@ -2,7 +2,8 @@
 //
 // Each product is a THREE.Group of named parts. Every mesh carries:
 //   userData.part    – human readable part name (shown in the UI)
-//   userData.role    – material role: shell | accent | dark | metal | glass | screen | led | decal | label
+//   userData.role    – material role: shell | accent | blue | dark | metal | copper | glass |
+//                      screen | led | heat | uv | filter | decal | label
 //   userData.explode – [x, y, z] offset used by the exploded view
 //
 // scripts/build-models.mjs exports these to Draco-compressed GLB files in
@@ -23,6 +24,11 @@ const BASE_COLORS = {
   led: '#ff3b30',
   decal: '#ffffff',
   label: '#ffffff',
+  blue: '#086ad8',
+  copper: '#c27a4a',
+  heat: '#ff6a13',
+  uv: '#8f6bff',
+  filter: '#eef3fa',
 };
 
 function part(geometry, name, role, explode = [0, 0, 0], transform) {
@@ -159,172 +165,259 @@ export function buildHelmet() {
   return g;
 }
 
-/* ----------------------------------------------------------- extinguisher */
-export function buildExtinguisher() {
+/* -------------------------------------------------------- RO water purifier */
+export function buildPurifier() {
   const g = new THREE.Group();
-  g.name = 'extinguisher';
+  g.name = 'purifier';
+  const W = 1.0;
+  const H = 1.5;
+  const D = 0.42;
 
-  const R = 0.46;
-  const profile = [];
-  profile.push(new THREE.Vector2(0, -1.0));
-  for (let i = 0; i <= 8; i++) {
-    const a = (i / 8) * (Math.PI / 2);
-    profile.push(new THREE.Vector2(R - 0.08 + Math.sin(a) * 0.08, -0.92 - Math.cos(a) * 0.08));
-  }
-  profile.push(new THREE.Vector2(R, 0.7));
-  for (let i = 1; i <= 16; i++) {
-    const a = (i / 16) * (Math.PI / 2);
-    profile.push(new THREE.Vector2(Math.cos(a) * R, 0.7 + Math.sin(a) * R * 0.75));
-  }
-  g.add(part(new THREE.LatheGeometry(profile, 64), 'Cylinder Body', 'shell', [0, 0, 0]));
-
+  g.add(part(new RoundedBoxGeometry(W, H, D, 6, 0.1), 'Cabinet', 'shell', [0, 0, -1.0]));
   g.add(
-    part(new THREE.CylinderGeometry(R + 0.006, R + 0.006, 0.7, 64, 1, true), 'Instruction Label', 'label', [0, 0, 0.55], (m) => {
-      m.position.y = -0.05;
-    }),
-  );
-
-  g.add(
-    part(new THREE.CylinderGeometry(R + 0.03, R + 0.03, 0.12, 64), 'Base Ring', 'dark', [0, -0.6, 0], (m) => {
-      m.position.y = -0.97;
-    }),
-  );
-
-  // Valve neck
-  g.add(
-    part(new THREE.CylinderGeometry(0.11, 0.14, 0.26, 32), 'Valve Assembly', 'metal', [0, 0.7, 0], (m) => {
-      m.position.y = 1.15;
+    part(new RoundedBoxGeometry(W + 0.02, 0.14, D + 0.02, 4, 0.06), 'Top Cover', 'blue', [0, 0.9, 0], (m) => {
+      m.position.y = H / 2 - 0.05;
     }),
   );
   g.add(
-    part(new THREE.CylinderGeometry(0.13, 0.13, 0.1, 6), 'Valve Assembly', 'metal', [0, 0.7, 0], (m) => {
-      m.position.y = 1.32;
+    part(new RoundedBoxGeometry(0.86, 1.08, 0.04, 4, 0.02), 'Front Panel', 'dark', [0, 0, 0.9], (m) => {
+      m.position.set(0, 0.02, D / 2 + 0.01);
     }),
+  );
+  g.add(
+    part(new THREE.PlaneGeometry(0.42, 0.16), 'Smart Display', 'screen', [0, 0.1, 1.15], (m) => {
+      m.position.set(0, 0.36, D / 2 + 0.035);
+    }),
+  );
+  [-0.12, 0, 0.12].forEach((x) =>
+    g.add(
+      part(new THREE.CircleGeometry(0.022, 16), 'Smart Display', 'led', [0, 0.1, 1.15], (m) => {
+        m.position.set(x, 0.2, D / 2 + 0.035);
+      }),
+    ),
   );
 
-  // Carry handle + squeeze lever
-  g.add(
-    part(new THREE.BoxGeometry(0.1, 0.05, 0.75), 'Handle & Lever', 'dark', [0, 1.05, 0], (m) => {
-      m.position.set(0, 1.4, -0.18);
-      m.rotation.x = 0.1;
-    }),
-  );
-  g.add(
-    part(new THREE.BoxGeometry(0.1, 0.05, 0.7), 'Handle & Lever', 'metal', [0, 1.25, 0], (m) => {
-      m.position.set(0, 1.52, -0.12);
-      m.rotation.x = -0.28;
-    }),
-  );
-
-  // Safety pin + ring
-  g.add(
-    part(new THREE.TorusGeometry(0.09, 0.014, 10, 32), 'Safety Pin', 'shell', [-0.75, 0.9, 0], (m) => {
-      m.position.set(-0.14, 1.42, 0.06);
-      m.rotation.y = Math.PI / 2;
-    }),
-  );
-  g.add(
-    part(new THREE.CylinderGeometry(0.012, 0.012, 0.24, 8), 'Safety Pin', 'metal', [-0.75, 0.9, 0], (m) => {
-      m.position.set(-0.02, 1.42, 0.06);
-      m.rotation.z = Math.PI / 2;
-    }),
-  );
-
-  // Pressure gauge
-  g.add(
-    part(new THREE.CylinderGeometry(0.1, 0.1, 0.05, 32), 'Pressure Gauge', 'metal', [0, 0.6, 0.75], (m) => {
-      m.rotation.x = Math.PI / 2;
-      m.position.set(0, 1.2, 0.16);
-    }),
-  );
-  g.add(
-    part(new THREE.CircleGeometry(0.08, 32), 'Pressure Gauge', 'screen', [0, 0.6, 0.75], (m) => {
-      m.position.set(0, 1.2, 0.188);
-    }),
-  );
-
-  // Hose + nozzle
-  const curve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0.12, 1.2, 0),
-    new THREE.Vector3(0.36, 1.12, 0.05),
-    new THREE.Vector3(0.56, 0.7, 0.12),
-    new THREE.Vector3(0.58, 0.0, 0.18),
-    new THREE.Vector3(0.56, -0.5, 0.2),
+  // Faucet
+  const tap = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, -0.5, D / 2),
+    new THREE.Vector3(0, -0.5, D / 2 + 0.18),
+    new THREE.Vector3(0, -0.56, D / 2 + 0.3),
+    new THREE.Vector3(0, -0.66, D / 2 + 0.32),
   ]);
-  g.add(part(new THREE.TubeGeometry(curve, 64, 0.04, 12, false), 'Discharge Hose', 'dark', [0.75, 0, 0]));
+  g.add(part(new THREE.TubeGeometry(tap, 32, 0.035, 12, false), 'Faucet', 'metal', [0, -0.35, 1.1]));
   g.add(
-    part(new THREE.CylinderGeometry(0.045, 0.085, 0.3, 24), 'Nozzle', 'dark', [1.0, -0.4, 0], (m) => {
-      m.position.set(0.56, -0.64, 0.2);
+    part(new THREE.CylinderGeometry(0.05, 0.05, 0.08, 20), 'Faucet', 'metal', [0, -0.35, 1.1], (m) => {
+      m.rotation.x = Math.PI / 2;
+      m.position.set(0, -0.5, D / 2 + 0.02);
     }),
   );
 
-  g.position.y = -0.2;
+  // Purification stages inside the cabinet
+  const cartridge = (name, role, x, explode) =>
+    g.add(
+      part(new THREE.CylinderGeometry(0.09, 0.09, 0.9, 28), name, role, explode, (m) => {
+        m.position.set(x, -0.08, 0);
+      }),
+    );
+  cartridge('Sediment Filter', 'filter', -0.32, [-0.55, 0, 0.35]);
+  cartridge('Carbon Filter', 'filter', -0.11, [-0.25, 0, 0.55]);
+  cartridge('UF Cartridge', 'filter', 0.32, [0.55, 0, 0.35]);
+  g.add(
+    part(new THREE.CylinderGeometry(0.1, 0.1, 0.78, 28), 'RO Membrane', 'blue', [0, 0.55, 0.45], (m) => {
+      m.rotation.z = Math.PI / 2;
+      m.position.set(0, 0.5, 0);
+    }),
+  );
+  g.add(
+    part(new THREE.CylinderGeometry(0.03, 0.03, 0.8, 16), 'UV Lamp', 'uv', [0.3, 0, 0.6], (m) => {
+      m.position.set(0.11, -0.08, 0);
+    }),
+  );
+  g.add(
+    part(new THREE.BoxGeometry(0.7, 0.08, 0.05), 'Wall Bracket', 'metal', [0, 0, -1.6], (m) => {
+      m.position.set(0, 0.45, -D / 2 - 0.03);
+    }),
+  );
   return g;
 }
 
-/* ----------------------------------------------------------- gas detector */
-export function buildDetector() {
+/* ------------------------------------------------------- storage water heater */
+function capsule(r, h, seg = 64) {
+  const pts = [];
+  for (let i = 0; i <= 16; i++) {
+    const a = -Math.PI / 2 + (i / 16) * (Math.PI / 2);
+    pts.push(new THREE.Vector2(Math.cos(a) * r, -h / 2 + r * 0.6 + Math.sin(a) * r * 0.6));
+  }
+  for (let i = 1; i <= 16; i++) {
+    const a = (i / 16) * (Math.PI / 2);
+    pts.push(new THREE.Vector2(Math.cos(a) * r, h / 2 - r * 0.6 + Math.sin(a) * r * 0.6));
+  }
+  return new THREE.LatheGeometry(pts, seg);
+}
+
+export function buildHeater() {
   const g = new THREE.Group();
-  g.name = 'detector';
+  g.name = 'heater';
 
-  g.add(part(new RoundedBoxGeometry(1.1, 1.8, 0.42, 6, 0.16), 'Housing', 'shell', [0, 0, 0]));
+  g.add(part(capsule(0.55, 1.6), 'Outer Body', 'shell', [0, 0, -1.2]));
+  g.add(part(capsule(0.46, 1.42), 'Inner Tank', 'copper', [0, 0, 0]));
 
-  for (const s of [-1, 1]) {
+  // Front control panel strip (brand label texture applied at runtime)
+  g.add(
+    part(new THREE.CylinderGeometry(0.556, 0.556, 0.5, 48, 1, true, -0.55, 1.1), 'Control Panel', 'label', [0, 0, 0.9], (m) => {
+      m.position.y = 0.2;
+    }),
+  );
+  g.add(
+    part(new THREE.CylinderGeometry(0.07, 0.07, 0.06, 28), 'Thermostat Knob', 'dark', [0, 0, 1.2], (m) => {
+      m.rotation.x = Math.PI / 2;
+      m.position.set(0.16, 0.06, 0.57);
+    }),
+  );
+  g.add(
+    part(new THREE.SphereGeometry(0.025, 16, 12), 'Thermostat Knob', 'led', [0, 0, 1.2], (m) => {
+      m.position.set(-0.16, 0.06, 0.56);
+    }),
+  );
+
+  // Heating element (helix)
+  const helix = [];
+  for (let i = 0; i <= 120; i++) {
+    const t = i / 120;
+    helix.push(new THREE.Vector3(Math.cos(t * Math.PI * 10) * 0.1, -0.55 + t * 0.7, Math.sin(t * Math.PI * 10) * 0.1));
+  }
+  g.add(part(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(helix), 240, 0.018, 8, false), 'Heating Element', 'heat', [0.95, 0, 0.3]));
+  g.add(
+    part(new THREE.CylinderGeometry(0.02, 0.02, 0.8, 12), 'Magnesium Anode', 'metal', [-0.95, 0, 0.3], (m) => {
+      m.position.set(-0.22, -0.3, 0);
+    }),
+  );
+
+  // Inlet / outlet
+  for (const [x, role, name] of [
+    [-0.18, 'blue', 'Cold Inlet'],
+    [0.18, 'accent', 'Hot Outlet'],
+  ]) {
     g.add(
-      part(new RoundedBoxGeometry(0.16, 1.5, 0.5, 4, 0.07), 'Rubber Bumpers', 'dark', [s * 0.65, 0, 0], (m) => {
-        m.position.x = s * 0.56;
+      part(new THREE.CylinderGeometry(0.035, 0.035, 0.4, 16), name, 'metal', [0, -0.7, 0], (m) => {
+        m.position.set(x, -0.98, 0);
+      }),
+    );
+    g.add(
+      part(new THREE.CylinderGeometry(0.05, 0.05, 0.05, 16), name, role, [0, -0.7, 0], (m) => {
+        m.position.set(x, -1.15, 0);
       }),
     );
   }
-
   g.add(
-    part(new RoundedBoxGeometry(0.82, 0.6, 0.04, 3, 0.02), 'Display', 'dark', [0, 0.1, 0.7], (m) => {
-      m.position.set(0, 0.32, 0.215);
+    part(new THREE.BoxGeometry(0.5, 0.12, 0.06), 'Wall Bracket', 'metal', [0, 0, -1.8], (m) => {
+      m.position.set(0, 0.45, -0.57);
     }),
   );
+  return g;
+}
+
+/* ------------------------------------------------------ pressure booster pump */
+export function buildPump() {
+  const g = new THREE.Group();
+  g.name = 'pump';
+
+  // Motor along X with cooling ribs
   g.add(
-    part(new THREE.PlaneGeometry(0.72, 0.5), 'Display', 'screen', [0, 0.1, 0.7], (m) => {
-      m.position.set(0, 0.32, 0.237);
+    part(new THREE.CylinderGeometry(0.34, 0.34, 0.95, 48), 'Motor', 'shell', [0, 0, 0], (m) => {
+      m.rotation.z = Math.PI / 2;
+      m.position.set(0.2, 0, 0);
     }),
   );
-
-  const bx = [-0.28, 0, 0.28];
-  bx.forEach((x, i) =>
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
     g.add(
-      part(new THREE.CylinderGeometry(0.09, 0.09, 0.06, 28), 'Control Buttons', i === 1 ? 'accent' : 'dark', [0, -0.1, 0.95], (m) => {
-        m.rotation.x = Math.PI / 2;
-        m.position.set(x, -0.2, 0.22);
+      part(new THREE.BoxGeometry(0.85, 0.04, 0.05), 'Motor', 'shell', [0, 0, 0], (m) => {
+        m.position.set(0.2, Math.cos(a) * 0.35, Math.sin(a) * 0.35);
+        m.rotation.x = a;
+      }),
+    );
+  }
+  g.add(
+    part(new THREE.CylinderGeometry(0.33, 0.33, 0.14, 48), 'Fan Cover', 'dark', [0.75, 0, 0], (m) => {
+      m.rotation.z = Math.PI / 2;
+      m.position.set(0.74, 0, 0);
+    }),
+  );
+
+  // Stainless pump head + ports
+  g.add(
+    part(new THREE.CylinderGeometry(0.28, 0.3, 0.42, 48), 'Pump Head', 'metal', [-0.8, 0, 0], (m) => {
+      m.rotation.z = Math.PI / 2;
+      m.position.set(-0.48, 0, 0);
+    }),
+  );
+  g.add(
+    part(new THREE.CylinderGeometry(0.07, 0.07, 0.35, 24), 'Inlet Port', 'metal', [-1.35, 0, 0], (m) => {
+      m.rotation.z = Math.PI / 2;
+      m.position.set(-0.85, -0.05, 0);
+    }),
+  );
+  g.add(
+    part(new THREE.CylinderGeometry(0.1, 0.1, 0.04, 24), 'Inlet Port', 'blue', [-1.35, 0, 0], (m) => {
+      m.rotation.z = Math.PI / 2;
+      m.position.set(-1.03, -0.05, 0);
+    }),
+  );
+  g.add(
+    part(new THREE.CylinderGeometry(0.07, 0.07, 0.4, 24), 'Outlet Port', 'metal', [0, 0.9, 0], (m) => {
+      m.position.set(-0.48, 0.42, 0);
+    }),
+  );
+
+  // Pressure tank
+  const tank = [];
+  for (let i = 0; i <= 24; i++) {
+    const a = -Math.PI / 2 + (i / 24) * Math.PI;
+    tank.push(new THREE.Vector2(Math.cos(a) * 0.3, Math.sin(a) * 0.45 + (a > 0 ? 0.12 : -0.12)));
+  }
+  g.add(
+    part(new THREE.LatheGeometry(tank, 48), 'Pressure Tank', 'blue', [0, 0.2, -1.0], (m) => {
+      m.position.set(-0.05, 0.25, -0.62);
+    }),
+  );
+  g.add(
+    part(new THREE.CylinderGeometry(0.035, 0.035, 0.42, 16), 'Pressure Tank', 'metal', [0, 0.2, -1.0], (m) => {
+      m.rotation.x = Math.PI / 2;
+      m.position.set(-0.48, 0.2, -0.36);
+    }),
+  );
+
+  // Smart controller
+  g.add(
+    part(new RoundedBoxGeometry(0.46, 0.18, 0.32, 3, 0.04), 'Smart Controller', 'dark', [0, 0.85, 0.2], (m) => {
+      m.position.set(0.2, 0.42, 0);
+    }),
+  );
+  g.add(
+    part(new THREE.PlaneGeometry(0.2, 0.08), 'Smart Controller', 'screen', [0, 0.85, 0.2], (m) => {
+      m.position.set(0.12, 0.42, 0.162);
+    }),
+  );
+
+  g.add(
+    part(new RoundedBoxGeometry(1.7, 0.08, 0.7, 3, 0.03), 'Base Frame', 'dark', [0, -0.6, 0], (m) => {
+      m.position.set(0, -0.42, -0.15);
+    }),
+  );
+  [-0.48, 0.2].forEach((x) =>
+    g.add(
+      part(new THREE.BoxGeometry(0.1, 0.12, 0.4), 'Base Frame', 'dark', [0, -0.6, 0], (m) => {
+        m.position.set(x, -0.33, 0);
       }),
     ),
   );
-
-  // Sensor grille (4 ports)
-  [-0.27, -0.09, 0.09, 0.27].forEach((x) =>
-    g.add(
-      part(new THREE.CylinderGeometry(0.065, 0.065, 0.05, 24), 'Sensor Array', 'metal', [0, -0.75, 0.55], (m) => {
-        m.rotation.x = Math.PI / 2;
-        m.position.set(x, -0.62, 0.215);
-      }),
-    ),
-  );
-
-  g.add(
-    part(new RoundedBoxGeometry(0.7, 0.12, 0.3, 3, 0.05), 'Alarm LED Bar', 'led', [0, 0.85, 0], (m) => {
-      m.position.set(0, 0.93, 0);
-    }),
-  );
-
-  g.add(
-    part(new RoundedBoxGeometry(0.4, 0.9, 0.06, 3, 0.03), 'Belt Clip', 'metal', [0, 0, -0.85], (m) => {
-      m.position.set(0, 0.25, -0.24);
-    }),
-  );
-
   return g;
 }
 
 export const BUILDERS = {
+  purifier: buildPurifier,
+  heater: buildHeater,
+  pump: buildPump,
   helmet: buildHelmet,
-  extinguisher: buildExtinguisher,
-  detector: buildDetector,
 };

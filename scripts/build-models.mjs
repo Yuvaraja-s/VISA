@@ -28,6 +28,11 @@ const ROLE_PBR = {
   led: { color: '#ff3b30', metal: 0, rough: 0.3, emissive: [1, 0.15, 0.1] },
   decal: { color: '#ffffff', metal: 0, rough: 0.5, alpha: 0.0 },
   label: { color: '#ffffff', metal: 0, rough: 0.6 },
+  blue: { color: '#086ad8', metal: 0, rough: 0.35 },
+  copper: { color: '#c27a4a', metal: 1, rough: 0.35 },
+  heat: { color: '#ff6a13', metal: 0, rough: 0.4, emissive: [1, 0.25, 0.02] },
+  uv: { color: '#8f6bff', metal: 0, rough: 0.2, emissive: [0.45, 0.25, 1] },
+  filter: { color: '#eef3fa', metal: 0, rough: 0.5 },
 };
 
 const srgbToLinear = (hex) => {
