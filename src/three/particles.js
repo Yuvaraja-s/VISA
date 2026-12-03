@@ -165,7 +165,6 @@ const shapes = {
 
 export async function mount(el, { reducedMotion, lowPower }) {
   const section = el.closest('.particles-section');
-  const buttons = [...section.querySelectorAll('[data-shape]')];
   await document.fonts?.ready;
 
   const canvas = document.createElement('canvas');
@@ -221,7 +220,8 @@ export async function mount(el, { reducedMotion, lowPower }) {
   let cycleTimer = 0;
   const order = ['text', 'drop', 'shield', 'globe'];
 
-  function setShape(name, user = false) {
+  // Shapes cycle automatically: VISA → water drop → shield → globe.
+  function setShape(name) {
     if (name === current) return;
     // Freeze current resting positions as the new start.
     aFrom.array.set(aTo.array);
@@ -230,9 +230,7 @@ export async function mount(el, { reducedMotion, lowPower }) {
     uniforms.uProgress.value = reducedMotion ? 1 : 0;
     progressTarget = 1;
     current = name;
-    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.shape === name)));
     loop.wake(reducedMotion ? 0 : 2600);
-    if (user) scheduleCycle(12000);
   }
   function scheduleCycle(delay = 6500) {
     clearTimeout(cycleTimer);
@@ -242,7 +240,6 @@ export async function mount(el, { reducedMotion, lowPower }) {
       scheduleCycle();
     }, delay);
   }
-  buttons.forEach((b) => b.addEventListener('click', () => setShape(b.dataset.shape, true)));
 
   // ---- mouse → world point on the z=0 plane
   const ray = new THREE.Raycaster();

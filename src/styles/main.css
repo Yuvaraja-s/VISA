@@ -268,9 +268,6 @@ p { margin: 0 0 1em; }
 .particles-ui > .container { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
 .particles-ui h2 { max-width: 13em; }
 .particles-ui p { color: #b8c7ee; max-width: 30em; }
-.shape-switch { display: flex; gap: 8px; flex-wrap: wrap; pointer-events: auto; padding: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); backdrop-filter: blur(8px); }
-.shape-switch button { border: 0; background: transparent; color: #cdd9ff; padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; transition: 0.3s; }
-.shape-switch button[aria-pressed='true'] { background: var(--accent); color: var(--ink); }
 .industries { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; padding: 0; margin: 18px 0 0; color: #dbe5ff; font-weight: 600; font-size: 0.95rem; }
 .industries li::before { content: '◆'; color: var(--accent); margin-right: 8px; font-size: 0.7em; vertical-align: 0.15em; }
 .no-webgl .particles-section { min-height: 0; }
@@ -541,10 +538,6 @@ input[type='range'] { width: 100%; accent-color: var(--blue); }
   .stats { gap: 12px; }
   .stat { padding: 20px 16px; }
   .stat span { display: block; font-size: 0.86rem; line-height: 1.35; margin-top: 6px; }
-
-  /* Particle shape switcher: even 2x2 grid instead of a ragged wrapped pill */
-  .shape-switch { display: grid; grid-template-columns: 1fr 1fr; border-radius: 20px; width: 100%; }
-  .shape-switch button { padding: 10px 8px; }
 
   /* 3D Studio HUD: title on top, tools in a row underneath */
   .stage-hud { flex-direction: column; left: 14px; right: 14px; top: 14px; gap: 10px; }
