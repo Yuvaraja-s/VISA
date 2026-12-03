@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>3D Product Configurator | VISA Safety Solutions</title>
+    <meta name="description" content="Rotate safety products 360°, switch colours and finishes, change the lighting, explode them into components and add your company name. Then request a quote for the exact spec." />
+    <meta name="theme-color" content="#002fa6" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,800&display=swap" />
+  </head>
+  <body>
+    <!-- @include svgdefs -->
+    <!-- @include header -->
+
+    <main id="main" class="config-layout">
+      <section class="config-stage" data-scene="configurator" aria-label="3D product viewer">
+        <div class="stage-hud">
+          <div class="stage-title">
+            <h1 id="product-name">Safety Helmet</h1>
+            <p id="product-desc">HDPE shell with 6-point suspension, visor and ear muffs.</p>
+          </div>
+          <div class="stage-tools">
+            <button class="tool-btn" type="button" id="btn-rotate" aria-pressed="true"><svg class="ic"><use href="#i-cube" /></svg> 360° spin</button>
+            <button class="tool-btn" type="button" id="btn-explode" aria-pressed="false">Explode</button>
+            <button class="tool-btn" type="button" id="btn-reset">Reset view</button>
+          </div>
+        </div>
+        <div class="hotspots" aria-hidden="true"></div>
+        <div class="stage-loader" role="status">Loading 3D model…</div>
+        <p class="stage-hint" id="stage-hint">Drag to rotate · Scroll or pinch to zoom · Click a part</p>
+      </section>
+
+      <aside class="config-panel" aria-label="Customise product">
+        <noscript><p>The configurator needs JavaScript. You can still <a href="products.html">browse all products</a> or <a href="index.html#quote">request a quote</a>.</p></noscript>
+
+        <div class="panel-block">
+          <h2>Product</h2>
+          <div class="seg" role="group" aria-label="Product">
+            <button type="button" data-product="helmet" aria-pressed="true"><svg aria-hidden="true"><use href="#i-helmet" /></svg>Helmet</button>
+            <button type="button" data-product="extinguisher" aria-pressed="false"><svg aria-hidden="true"><use href="#i-fire" /></svg>Extinguisher</button>
+            <button type="button" data-product="detector" aria-pressed="false"><svg aria-hidden="true"><use href="#i-gas" /></svg>Gas detector</button>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <h2>Colour <output id="color-name">Safety Yellow</output></h2>
+          <div class="swatches" id="swatches" role="group" aria-label="Colour"></div>
+        </div>
+
+        <div class="panel-block">
+          <h2>Material finish</h2>
+          <div class="seg" role="group" aria-label="Finish">
+            <button type="button" data-finish="matte" aria-pressed="false">Matte</button>
+            <button type="button" data-finish="gloss" aria-pressed="true">Gloss</button>
+            <button type="button" data-finish="metallic" aria-pressed="false">Metallic</button>
+            <button type="button" data-finish="pearl" aria-pressed="false">Pearl</button>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <h2>Lighting</h2>
+          <div class="seg" role="group" aria-label="Lighting">
+            <button type="button" data-light="studio" aria-pressed="true">Studio</button>
+            <button type="button" data-light="sunset" aria-pressed="false">Site sunset</button>
+            <button type="button" data-light="night" aria-pressed="false">Night shift</button>
+            <button type="button" data-light="torch" aria-pressed="false">Torch</button>
+          </div>
+          <label class="switch-row" for="light-angle" style="margin-top: 12px">Light angle <output id="light-angle-out">45°</output></label>
+          <input id="light-angle" type="range" min="0" max="360" value="45" />
+        </div>
+
+        <div class="panel-block">
+          <h2>Rotation <output id="spin-out">0°</output></h2>
+          <input id="spin" type="range" min="0" max="360" value="0" aria-label="Rotate product" />
+        </div>
+
+        <div class="panel-block">
+          <h2>Exploded view <output id="explode-out">0%</output></h2>
+          <input id="explode" type="range" min="0" max="100" value="0" aria-label="Explode product" />
+          <ul class="parts-list" id="parts" aria-label="Components" style="margin-top: 12px"></ul>
+        </div>
+
+        <div class="panel-block" data-for="helmet">
+          <h2>Options</h2>
+          <label class="switch-row">Face visor <span class="switch"><input type="checkbox" id="opt-visor" checked /><span></span></span></label>
+          <label class="switch-row">Ear muffs <span class="switch"><input type="checkbox" id="opt-muffs" checked /><span></span></span></label>
+          <label class="switch-row" for="opt-text" style="margin-top: 8px">Company name on shell</label>
+          <input class="text-input" id="opt-text" maxlength="14" value="VISA" autocomplete="off" />
+        </div>
+
+        <div class="panel-block is-hidden" data-for="extinguisher">
+          <h2>Capacity</h2>
+          <div class="seg" role="group" aria-label="Capacity">
+            <button type="button" data-capacity="2" aria-pressed="false">2 kg</button>
+            <button type="button" data-capacity="4" aria-pressed="false">4 kg</button>
+            <button type="button" data-capacity="6" aria-pressed="true">6 kg</button>
+            <button type="button" data-capacity="9" aria-pressed="false">9 kg</button>
+          </div>
+        </div>
+
+        <div class="panel-block is-hidden" data-for="detector">
+          <h2>Display theme</h2>
+          <div class="seg" role="group" aria-label="Display theme">
+            <button type="button" data-screen="#19c37d" aria-pressed="true">Green</button>
+            <button type="button" data-screen="#f6b500" aria-pressed="false">Amber</button>
+            <button type="button" data-screen="#4da3ff" aria-pressed="false">Blue</button>
+          </div>
+        </div>
+
+        <div class="summary" aria-live="polite">
+          <dl id="summary"></dl>
+        </div>
+        <a class="btn btn-primary" id="quote-link" href="index.html#quote">Request a quote for this spec <svg class="ic"><use href="#i-arrow" /></svg></a>
+      </aside>
+    </main>
+
+    <!-- @include footer -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
