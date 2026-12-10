@@ -81,7 +81,7 @@ Upload the `dist/` folder to any static host (Netlify, Vercel, cPanel, S3 and so
 ## To confirm with the client before launch
 
 - [x] Years in business: 5+ years of water-treatment expertise
-- [ ] Brand logos live in `public/brands/`. Safety logos are cropped from the client's brand sheet (low resolution); the AO Smith logo is a one-colour version taken from the AO Smith catalogue. Swap in original artwork when available. Still showing text names until logos arrive: Racold, Kent, Conway, Grundfos, Mkawa, Wisy, Bison Life, Karam, Zain Safety, Hilson.
+- [ ] Brand logos live in `public/brands/`. Safety logos are cropped from the client's brand sheet (low resolution); the AO Smith logo is a one-colour version taken from the AO Smith catalogue. Swap in original artwork when available. Racold, Kent and Wisy are the official SVGs from the brands' websites; Karam, Mkawa and Zain Safety are the logo images from their official websites. Still showing text names until logos arrive: Conway, Grundfos, Bison Life, Hilson.
 - [ ] Confirm the final safety brand list on `safety.html` (Delta Plus, GVS, Star Safe and Ansell are kept from the earlier brand sheet; Stematic removed)
 - [ ] Business hours (placeholder comment in `contact.html`)
 - [ ] Social media links
