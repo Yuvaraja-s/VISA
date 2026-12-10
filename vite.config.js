@@ -31,6 +31,8 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         products: resolve(__dirname, 'products.html'),
+        water: resolve(__dirname, 'water.html'),
+        safety: resolve(__dirname, 'safety.html'),
         configurator: resolve(__dirname, 'configurator.html'),
         about: resolve(__dirname, 'about.html'),
         contact: resolve(__dirname, 'contact.html'),

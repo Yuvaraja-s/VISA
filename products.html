@@ -3,9 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Water Purifiers, Heaters, Pumps and Safety Products | VISA Associates</title>
-    <meta name="description" content="Browse water, heating, pumping, rainwater and safety solutions." />
+    <title>Products: Water Management &amp; Industrial Safety | VISA Associates</title>
+    <meta name="description" content="Two divisions, one partner: water management (purification, heating, pumps, rainwater) and industrial &amp; workplace safety in Coimbatore." />
     <!-- @include head -->
+    <script>
+      // Old links such as products.html#safety or products.html#purification now live on their own pages.
+      (function (h) {
+        var water = { showroom: 1, purification: 1, heating: 1, pumps: 1, rainwater: 1 };
+        if (h === 'safety') location.replace('safety.html');
+        else if (water[h]) location.replace('water.html#' + h);
+      })(location.hash.slice(1));
+    </script>
   </head>
   <body>
     <!-- @include svgdefs -->
@@ -16,158 +24,33 @@
         <div class="container">
           <p class="crumbs"><a href="index.html">Home</a> / Products</p>
           <p class="eyebrow">Products &amp; services</p>
-          <h1>Solutions from<br />trusted brands</h1>
-          <p>From the water in your taps to the safety of your workplace, we supply, install and service solutions from trusted brands.</p>
+          <h1>Two divisions.<br />One trusted partner.</h1>
+          <p>From the water in your taps to the safety of your workplace, we supply, install and service solutions from trusted brands. Choose a division to explore.</p>
         </div>
       </section>
 
-      <nav class="filter-bar" aria-label="Product categories">
-        <div class="container">
-          <a href="#showroom">Brand showroom</a>
-          <a href="#purification">Water Purification</a>
-          <a href="#heating">Water Heating</a>
-          <a href="#pumps">Pumps &amp; Pressure Boosting</a>
-          <a href="#rainwater">Rainwater Harvesting</a>
-          <a href="#safety">Industrial &amp; Workplace Safety</a>
+      <section class="section" aria-label="Divisions">
+        <div class="container division-grid">
+          <a class="division-card" href="water.html" data-liquid data-reveal>
+            <span class="division-icon"><svg aria-hidden="true"><use href="#i-drop" /></svg></span>
+            <p class="eyebrow">Division 01</p>
+            <h2>Water Management</h2>
+            <p>Purification and softening, water heating, pumps and pressure boosting, and rainwater harvesting for homes, apartments and businesses.</p>
+            <ul class="division-brands" aria-label="Water brands"><li>3M</li><li>AO Smith</li><li>Kent</li><li>Conway</li><li>Racold</li><li>Grundfos</li><li>Mkawa</li><li>Wisy</li></ul>
+            <span class="cat-link">Explore water management <svg class="ic"><use href="#i-arrow" /></svg></span>
+          </a>
+          <a class="division-card division-card-safety" href="safety.html" data-liquid data-reveal>
+            <span class="division-icon"><svg aria-hidden="true"><use href="#i-helmet" /></svg></span>
+            <p class="eyebrow">Division 02</p>
+            <h2>Industrial &amp; Workplace Safety</h2>
+            <p>PPE, fall protection, safety footwear, respiratory and hand protection, welding and site safety for factories, contractors and facilities.</p>
+            <ul class="division-brands" aria-label="Safety brands"><li>3M</li><li>Bison Life</li><li>Karam</li><li>Bata</li><li>Zain Safety</li><li>Hilson</li><li>ESAB</li><li>Delta Plus</li><li>GVS</li><li>Star Safe</li><li>Ansell</li></ul>
+            <span class="cat-link">Explore safety <svg class="ic"><use href="#i-arrow" /></svg></span>
+          </a>
         </div>
-      </nav>
-
-      <!-- ======================== 3D BRAND SHOWROOM ======================== -->
-      <section class="explore on-dark" id="showroom" aria-labelledby="explore-title">
-        <div class="explore-scene" data-scene="showroom" aria-hidden="true"></div>
-        <div class="explore-intro">
-          <p class="eyebrow">Brand showroom</p>
-          <h2 id="explore-title">Walk through our brands</h2>
-          <p>Nine trusted brands under one roof. Step inside each pavilion to see what they bring to your home.</p>
-        </div>
-        <article class="explore-card" aria-live="polite">
-          <span class="tag" id="pc-tag">3M · Home water filtration</span>
-          <h2 id="pc-title">Luxury lives in the details. Even your water.</h2>
-          <p id="pc-desc">Fresher drinking water in the kitchen, scale-free showers and longer-lasting appliances. One simple system, so many daily wins.</p>
-          <ul id="pc-points">
-            <li>Soft water</li><li>Softer skin</li><li>Better laundry</li><li>Protects appliances</li><li>Saves money</li><li>Smart design</li>
-          </ul>
-          <div class="explore-nav">
-            <span id="pc-count">01 / 09</span>
-            <button type="button" class="prev" id="pc-prev" aria-label="Previous brand"><svg><use href="#i-arrow" /></svg></button>
-            <button type="button" class="next" id="pc-next" aria-label="Next brand"><svg><use href="#i-arrow" /></svg></button>
-          </div>
-        </article>
-        <div class="gesture-hint" data-keys aria-hidden="true"><svg><use href="#i-gesture" /></svg></div>
-
-        <!-- Brand data for the 3D showroom (content from the VISA brochure). -->
-        <ul id="brand-data" hidden>
-          <li data-color="#29a8e0" data-icon="drop"><span class="tag">3M · Home water filtration</span><h3>Luxury lives in the details. Even your water.</h3><p>Fresher drinking water in the kitchen, scale-free showers and longer-lasting appliances. One simple system, so many daily wins.</p><ul><li>Soft water</li><li>Softer skin</li><li>Better laundry</li><li>Protects appliances</li><li>Saves money</li><li>Smart design</li></ul></li>
-          <li data-color="#29a8e0" data-icon="drop"><span class="tag">AO Smith · Purifiers &amp; heaters</span><h3>Pure Water. Perfect Showers. One Smart Choice.</h3><p>Advanced water purification and heating designed for Indian homes, trusted by millions worldwide.</p><ul><li>8-stage RO, baby-safe</li><li>Patented RO membrane</li><li>Low water wastage</li><li>5-star efficiency</li><li>Blue Diamond lining</li><li>Smart RRID heating</li></ul></li>
-          <li data-color="#29a8e0" data-icon="drop"><span class="tag">Kent · RO water purifiers</span><h3>Trusted Purity for Every Home</h3><p>100% RO-purified, mineral-rich drinking water, from removing bacteria and viruses to preserving essential minerals.</p><ul><li>100% RO purification</li><li>Mineral retention</li><li>RO + UV + UF + TDS</li><li>Zero water wastage</li><li>Smart alerts</li><li>Wall-mount or under-counter</li></ul></li>
-          <li data-color="#29a8e0" data-icon="drop"><span class="tag">Conway · Purifiers &amp; dispensers</span><h3>Pure Water, Trusted Technology</h3><p>Durable, smart purification for homes and organisations, built to deliver pure water with unmatched reliability.</p><ul><li>Multi-stage purification</li><li>Custom fit</li><li>Stainless steel build</li><li>Smart controls</li><li>Ozone hygiene</li><li>Fast AMC support</li></ul></li>
-          <li data-color="#29a8e0" data-icon="wrench"><span class="tag">PureEX · Essex Engineers</span><h3>Trusted Water Experts</h3><p>Over 30 years of proven expertise in water treatment, from water testing and system sizing to installation and after-sales support.</p><ul><li>30+ year legacy</li><li>Expert support</li><li>Easy AMC</li><li>Quick service</li><li>Genuine parts</li><li>Total solutions</li></ul></li>
-          <li data-color="#f26a21" data-icon="heater"><span class="tag">Racold · Solar &amp; heat pump heaters</span><h3>Effortless Hot Water. Everyday Savings.</h3><p>Advanced, eco-friendly heat pumps and solar heaters for fast heating, long-lasting performance and unbeatable efficiency.</p><ul><li>Up to 70% energy saving</li><li>Eco-friendly</li><li>Titanium coating</li><li>Modern bathrooms</li><li>Smart ready</li><li>Low maintenance</li></ul></li>
-          <li data-color="#086ad8" data-icon="pump"><span class="tag">Grundfos · Pressure booster pumps</span><h3>Precision in Every Drop</h3><p>Energy-efficient pumps for your overhead tank, garden or bathroom: consistent flow, low noise and long life.</p><ul><li>High efficiency</li><li>Steady pressure</li><li>Low noise</li><li>Dry-run protection</li><li>Durable &amp; reliable</li><li>Compact design</li></ul></li>
-          <li data-color="#086ad8" data-icon="pump"><span class="tag">Mkawa · VFD water pumps</span><h3>Smarter Power, Steady Flow</h3><p>Energy-saving VFD technology, ultra-quiet operation and consistent pressure, with smart safety built in.</p><ul><li>Saves 50%+ electricity</li><li>Below 36 dB</li><li>Steady flow</li><li>Smart safety</li><li>High performance</li><li>Wi-Fi compatible</li></ul></li>
-          <li data-color="#1f9d55" data-icon="rain"><span class="tag">Wisy · Rainwater harvesting</span><h3>Harvest Every Drop. Live Sustainably.</h3><p>German-engineered, self-cleaning rainwater filters for clean, usable water straight from your rooftop.</p><ul><li>Self-cleaning design</li><li>10-year warranty</li><li>Zero maintenance</li><li>Eco-friendly</li><li>Fully automatic</li><li>German engineering</li></ul></li>
-        </ul>
       </section>
 
-      <div class="container">
-        <!-- A. Water purification -->
-        <section class="product-group" id="purification" aria-labelledby="pur-h">
-          <div class="group-head" data-reveal>
-            <svg class="group-icon" aria-hidden="true"><use href="#i-drop" /></svg>
-            <div><h2 id="pur-h">Water Purification &amp; Treatment</h2><p>Safe, great-tasting water for every tap in your home.</p></div>
-            <a class="btn btn-primary btn-sm" href="configurator.html?product=purifier">Purifier in Studio <svg class="ic"><use href="#i-cube" /></svg></a>
-          </div>
-          <div class="table-wrap" data-reveal>
-            <table class="brand-table">
-              <thead><tr><th scope="col">Brand</th><th scope="col">Products</th><th scope="col">Key benefits</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">3M</th><td>Water softeners, whole-house filters, drinking water systems</td><td>Reduces chlorine taste and odour, sediment and hardness; protects appliances</td></tr>
-                <tr><th scope="row">AO Smith</th><td>Water purifiers</td><td>8-stage RO, patented membrane, low water wastage</td></tr>
-                <tr><th scope="row">Kent</th><td>RO water purifiers</td><td>RO + UV + UF + TDS control, mineral retention, zero wastage</td></tr>
-                <tr><th scope="row">Conway</th><td>Water purifiers and dispensers</td><td>Stainless steel body, ozone hygiene, AMC support</td></tr>
-                <tr><th scope="row">PureEX <small>(Essex Engineers)</small></th><td>Customised RO systems, multigrade filters, softeners</td><td>30+ years of expertise, testing to after-sales</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- B. Water heating -->
-        <section class="product-group" id="heating" aria-labelledby="heat-h">
-          <div class="group-head" data-reveal>
-            <svg class="group-icon" aria-hidden="true"><use href="#i-heater" /></svg>
-            <div><h2 id="heat-h">Water Heating</h2><p>Fast hot water with lower electricity bills.</p></div>
-            <a class="btn btn-primary btn-sm" href="configurator.html?product=heater">Heater in Studio <svg class="ic"><use href="#i-cube" /></svg></a>
-          </div>
-          <div class="table-wrap" data-reveal>
-            <table class="brand-table">
-              <thead><tr><th scope="col">Brand</th><th scope="col">Products</th><th scope="col">Key benefits</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Racold</th><td>Solar and heat pump water heaters</td><td>Cuts electricity use by up to 70%, titanium coating</td></tr>
-                <tr><th scope="row">AO Smith</th><td>Electric water heaters</td><td>5-star efficiency, rust-resistant Blue Diamond lining</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- C. Pumps -->
-        <section class="product-group" id="pumps" aria-labelledby="pump-h">
-          <div class="group-head" data-reveal>
-            <svg class="group-icon" aria-hidden="true"><use href="#i-pump" /></svg>
-            <div><h2 id="pump-h">Pumps &amp; Pressure Boosting</h2><p>Steady, quiet water pressure on every floor.</p></div>
-            <a class="btn btn-primary btn-sm" href="configurator.html?product=pump">Pump in Studio <svg class="ic"><use href="#i-cube" /></svg></a>
-          </div>
-          <div class="table-wrap" data-reveal>
-            <table class="brand-table">
-              <thead><tr><th scope="col">Brand</th><th scope="col">Products</th><th scope="col">Key benefits</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Grundfos</th><td>Pressure booster pumps</td><td>Steady pressure, low noise, dry-run protection</td></tr>
-                <tr><th scope="row">Mkawa</th><td>VFD water pumps</td><td>Saves 50%+ electricity, below 36 dB, Wi-Fi compatible</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- D. Rainwater -->
-        <section class="product-group" id="rainwater" aria-labelledby="rain-h">
-          <div class="group-head" data-reveal>
-            <svg class="group-icon" aria-hidden="true"><use href="#i-rain" /></svg>
-            <div><h2 id="rain-h">Rainwater Harvesting</h2><p>Collect clean, usable rainwater straight from your rooftop.</p></div>
-          </div>
-          <div class="table-wrap" data-reveal>
-            <table class="brand-table">
-              <thead><tr><th scope="col">Brand</th><th scope="col">Products</th><th scope="col">Key benefits</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Wisy</th><td>Self-cleaning rainwater filters</td><td>German engineered, zero maintenance, 10-year warranty</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- E. Safety -->
-        <section class="product-group" id="safety" aria-labelledby="safety-h">
-          <div class="group-head" data-reveal>
-            <svg class="group-icon" aria-hidden="true"><use href="#i-helmet" /></svg>
-            <div><h2 id="safety-h">Industrial &amp; Workplace Safety</h2><p>Protection for people at work, from head to toe.</p></div>
-            <a class="btn btn-primary btn-sm" href="configurator.html?product=helmet">Helmet in Studio <svg class="ic"><use href="#i-cube" /></svg></a>
-          </div>
-          <!-- Safety brands are pending client confirmation (see content document), so only categories are listed. -->
-          <ul class="item-grid">
-            <li class="item" data-reveal><h3>Head, Eye &amp; Face Protection</h3><p>Helmets, safety eyewear, face shields</p></li>
-            <li class="item" data-reveal><h3>Hearing &amp; Respiratory Protection</h3><p>Ear plugs, masks, respirators</p></li>
-            <li class="item" data-reveal><h3>Hand &amp; Foot Protection</h3><p>Safety gloves, safety shoes</p></li>
-            <li class="item" data-reveal><h3>Protective Workwear</h3><p>Coveralls and protective clothing</p></li>
-            <li class="item" data-reveal><h3>Fall Protection</h3><p>Harnesses, lanyards, anchorages, retractable blocks</p></li>
-            <li class="item" data-reveal><h3>Confined Space &amp; Rescue</h3><p>Entry kits, tripods, breathing apparatus</p></li>
-            <li class="item" data-reveal><h3>Gas Detection</h3><p>Portable and fixed detectors, calibration</p></li>
-            <li class="item" data-reveal><h3>Fire Safety</h3><p>Fire alarm, hydrant and gas suppression systems</p></li>
-            <li class="item" data-reveal><h3>Emergency &amp; First Aid</h3><p>Eye wash, safety showers, AEDs, first aid kits</p></li>
-            <li class="item" data-reveal><h3>Workplace Safety</h3><p>Safety cabinets, signage, barriers</p></li>
-            <li class="item" data-reveal><h3>Adhesives, Tapes &amp; Abrasives</h3><p>Industrial tapes, adhesives, grinding discs</p></li>
-          </ul>
-        </section>
-      </div>
-
-      <section class="section">
+      <section class="section" style="padding-top: 0">
         <div class="container">
           <div class="cta-band" data-reveal>
             <div>

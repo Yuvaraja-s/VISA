@@ -133,7 +133,7 @@ p { margin: 0 0 1em; }
 .menu-open .menu-toggle span:last-child { top: 21px; transform: rotate(-45deg); }
 
 @media (max-width: 1100px) { .header-phone { display: none; } }
-@media (max-width: 900px) {
+@media (max-width: 1060px) {
   .menu-toggle { display: block; margin-left: auto; }
   .header-cta { display: none; }
   .nav {
@@ -580,3 +580,62 @@ input[type='range'] { width: 100%; accent-color: var(--blue); }
 .btn-outline { border-color: var(--blue); color: var(--blue); background: #fff; }
 .btn-outline:hover { background: var(--blue-soft); }
 @media (max-width: 480px) { .form-actions .btn { flex: 1 1 100%; justify-content: center; } }
+
+/* ------------------------------------------- water & safety divisions */
+.range-title { margin: 44px 0 18px; font-size: 1.25rem; color: var(--blue-deep); }
+.range-link { margin: 18px 0 0; }
+.range-link a { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--blue); }
+.range-link a:hover { text-decoration: underline; }
+
+.division-link { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; padding: 24px 28px; border-radius: 22px; background: var(--blue-soft); color: var(--blue-deep); transition: 0.35s var(--ease); }
+.division-link:hover { background: var(--blue-deep); color: #fff; transform: translateY(-3px); }
+.division-link .group-icon { background: linear-gradient(135deg, var(--accent), #c9820a); }
+.division-link b { display: block; font-size: 1.2rem; }
+.division-link small { display: block; font-size: 0.95rem; opacity: 0.8; margin-top: 4px; }
+.division-link > .ic { width: 28px; height: 28px; }
+@media (max-width: 600px) { .division-link { grid-template-columns: auto 1fr; } .division-link > .ic { display: none; } }
+
+.division-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 860px) { .division-grid { grid-template-columns: 1fr; } }
+.division-card { position: relative; display: flex; flex-direction: column; padding: clamp(28px, 4vw, 44px); border-radius: 26px; background: #fff; border: 1px solid var(--line); transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.3s; }
+.division-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: transparent; }
+.division-card h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 0.4em; }
+.division-card > p:not(.eyebrow) { color: var(--muted); }
+.division-icon { width: 76px; height: 76px; padding: 16px; margin-bottom: 26px; border-radius: 22px; background: linear-gradient(135deg, var(--blue), var(--blue-deep)); color: #fff; }
+.division-icon svg { width: 100%; height: 100%; }
+.division-card-safety .division-icon { background: linear-gradient(135deg, var(--accent), #c9820a); }
+.division-brands { list-style: none; margin: 4px 0 26px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; flex: 1; align-content: flex-start; }
+.division-brands li { padding: 6px 12px; border-radius: 999px; background: var(--blue-soft); color: var(--blue-deep); font-weight: 700; font-size: 0.82rem; }
+.division-card .cat-link::after { border-radius: 26px; }
+
+.page-hero-safety { background: radial-gradient(60% 90% at 85% 20%, rgba(233, 162, 27, 0.55), transparent 70%), linear-gradient(135deg, var(--blue-night), var(--blue-deep)); }
+.partner-grid-safety li { border-top: 3px solid var(--accent); }
+@media (min-width: 900px) {
+  .partner-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+  .partner-grid li { flex: 0 0 calc((100% - 3 * 14px) / 4); }
+}
+.partner-group-title { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 34px 0 16px; font-size: 1.15rem; color: var(--blue-deep); }
+.partner-group-title:first-of-type { margin-top: 0; }
+.partner-group-title > .ic { width: 26px; height: 26px; color: var(--blue); }
+.partner-group-title a { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; color: var(--blue); }
+.partner-group-title a .ic { width: 16px; height: 16px; }
+
+/* story steps are links to each solution; safety is its own division */
+.story-steps a { display: contents; color: inherit; }
+.story-steps li { border-radius: 18px; transition: background 0.25s; }
+.story-steps li:hover { background: var(--blue-soft); }
+.story-steps li:hover svg { border-color: var(--blue); }
+.story-steps em { font-style: normal; margin-left: 8px; padding: 3px 9px; border-radius: 999px; background: rgba(233, 162, 27, 0.16); color: #9a6100; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: middle; }
+.story-step-division { margin-top: 14px; }
+.story-step-division svg { color: var(--accent); border-color: rgba(233, 162, 27, 0.5); }
+
+/* six-link navigation: give it room before the menu collapses */
+.nav a { white-space: nowrap; }
+@media (max-width: 1480px) { .header-phone { display: none; } }
+@media (max-width: 1180px) and (min-width: 1061px) { .header-inner { gap: 18px; } .nav a { padding: 10px 10px; font-size: 0.92rem; } }
+@media (max-width: 899px) {
+  .partner-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .partner-grid li { padding: 16px; }
+  .partner-grid b { font-size: 1.1rem; }
+  .partner-grid span { font-size: 0.82rem; }
+}

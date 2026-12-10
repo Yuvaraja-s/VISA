@@ -26,7 +26,9 @@ Upload the `dist/` folder to any static host (Netlify, Vercel, cPanel, S3 and so
 | --- | --- |
 | `index.html` | Hero with a liquid shader background and a cursor-following water droplet. Intro and stats. "What we offer" (5 solution areas). "How it works" scroll morph. Brand marquee. Particle universe ("Every drop matters."). Why choose us. Studio CTA. Callback CTA. |
 | `about.html` | Who we are, our story, mission, vision, values, partner brands, commitment. |
-| `products.html` | 3D brand showroom (9 brands from the brochure), then brand tables per category: purification, heating, pumps, rainwater, safety. |
+| `products.html` | Hub for the two divisions (Water Management and Safety). Old `products.html#…` links redirect to the new pages. |
+| `water.html` | Water Management: brand showroom (8 water brands), then brand tables and product ranges for purification (3M, AO Smith catalogues), heating (AO Smith catalogue, Racold), pumps (Grundfos, Mkawa) and rainwater (Wisy). |
+| `safety.html` | Industrial & Workplace Safety: safety brands (3M, Bison Life, Karam, Bata, Zain Safety, Hilson, ESAB, Delta Plus, GVS, Star Safe, Ansell), product range and enquiry. |
 | `configurator.html` | "Studio" configurator: RO purifier, water heater, pressure booster pump, safety helmet. |
 | `contact.html` | Address, phone, WhatsApp, email. Enquiry form. Google Map. |
 
@@ -55,7 +57,7 @@ Upload the `dist/` folder to any static host (Netlify, Vercel, cPanel, S3 and so
 | Mouse-responsive 3D object | Hero water droplet follows the cursor and wobbles |
 | Interactive particle universe | Instanced particles forming VISA / water drop / shield / globe, repelled by the cursor (`src/three/particles.js`) |
 | Magnetic navigation | `[data-magnetic]` links and buttons |
-| 3D project exploration | Brand showroom on the products page: pavilions built from the HTML brand list (`src/three/showroom.js`) |
+| 3D project exploration | Brand showroom on the Water Management page: pavilions built from the HTML brand list (`src/three/showroom.js`) |
 
 ## Performance & accessibility
 
@@ -78,8 +80,8 @@ Upload the `dist/` folder to any static host (Netlify, Vercel, cPanel, S3 and so
 
 ## To confirm with the client before launch
 
-- [ ] Years in business (the stats currently show the Essex Engineers 30+ years figure)
-- [ ] Which safety brands VISA is authorised for (`products.html` safety section has no brand names yet)
+- [x] Years in business: 5+ years of water-treatment expertise
+- [ ] Confirm the final safety brand list on `safety.html` (Delta Plus, GVS, Star Safe and Ansell are kept from the earlier brand sheet; Stematic removed)
 - [ ] Business hours (placeholder comment in `contact.html`)
 - [ ] Social media links
 - [ ] Original logo artwork (see above)
@@ -88,7 +90,7 @@ Upload the `dist/` folder to any static host (Netlify, Vercel, cPanel, S3 and so
 ## Project structure
 
 ```
-index.html, about.html, products.html, configurator.html, contact.html
+index.html, about.html, products.html, water.html, safety.html, configurator.html, contact.html
 public/                      favicons, web manifest, models/*.glb (generated)
 scripts/build-models.mjs     procedural models → Draco GLB
 src/main.js                  nav, magnetic links, transitions, reveals, form, lazy scene loader
