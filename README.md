@@ -81,6 +81,7 @@ Upload the `dist/` folder to any static host (Netlify, Vercel, cPanel, S3 and so
 ## To confirm with the client before launch
 
 - [x] Years in business: 5+ years of water-treatment expertise
+- [ ] Safety brand logos in `public/brands/` are cropped from the client's brand sheet (low resolution). Swap in original artwork when available; Bison Life, Karam, Zain Safety and Hilson still show text names until logos arrive.
 - [ ] Confirm the final safety brand list on `safety.html` (Delta Plus, GVS, Star Safe and Ansell are kept from the earlier brand sheet; Stematic removed)
 - [ ] Business hours (placeholder comment in `contact.html`)
 - [ ] Social media links

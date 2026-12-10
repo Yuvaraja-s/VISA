@@ -639,3 +639,14 @@ input[type='range'] { width: 100%; accent-color: var(--blue); }
   .partner-grid b { font-size: 1.1rem; }
   .partner-grid span { font-size: 0.82rem; }
 }
+
+/* safety brand logos */
+.partner-grid li.has-logo { justify-items: center; text-align: center; gap: 10px; padding: 20px 18px 18px; }
+.brand-logo { display: grid; place-items: center; height: 64px; width: 100%; }
+.brand-logo img { max-height: 64px; max-width: min(180px, 100%); width: auto; height: auto; object-fit: contain; }
+.brand-logo-text b { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.01em; color: var(--blue-deep); line-height: 1.1; }
+@media (max-width: 899px) {
+  .brand-logo { height: 48px; }
+  .brand-logo img { max-height: 48px; }
+  .brand-logo-text b { font-size: 1.1rem; }
+}
