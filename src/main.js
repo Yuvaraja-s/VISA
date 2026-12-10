@@ -212,3 +212,53 @@ if (webgl) {
   );
   document.querySelectorAll('[data-scene]').forEach((el) => sceneIO.observe(el));
 }
+
+/* -------------------------------------------------------------- slideshows */
+// Product slideshows: arrows, dots and a gentle auto-advance that pauses on
+// hover/focus, when off-screen, and entirely for reduced-motion users.
+document.querySelectorAll('[data-slideshow]').forEach((show) => {
+  const track = show.querySelector('.slides');
+  const slides = [...track.children];
+  const prev = show.querySelector('.slide-btn.prev');
+  const next = show.querySelector('.slide-btn.next');
+  const dotsWrap = show.querySelector('.slide-dots');
+  const step = () => slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth;
+  const last = () => Math.max(0, Math.round((track.scrollWidth - track.clientWidth) / step()));
+  const index = () => Math.round(track.scrollLeft / step());
+  const go = (i) => track.scrollTo({ left: Math.max(0, Math.min(i, last())) * step(), behavior: reducedMotion ? 'auto' : 'smooth' });
+
+  let dots = [];
+  const buildDots = () => {
+    dotsWrap.replaceChildren();
+    dots = Array.from({ length: last() + 1 }, (_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.tabIndex = -1;
+      b.addEventListener('click', () => go(i));
+      dotsWrap.append(b);
+      return b;
+    });
+    sync();
+  };
+  const sync = () => {
+    const i = index();
+    dots.forEach((d, j) => d.classList.toggle('is-active', j === i));
+    prev.disabled = i <= 0;
+    next.disabled = i >= last();
+  };
+
+  prev.addEventListener('click', () => go(index() - 1));
+  next.addEventListener('click', () => go(index() + 1));
+  track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+  addEventListener('resize', buildDots);
+  buildDots();
+
+  if (reducedMotion) return;
+  let paused = false, visible = false;
+  const hold = (v) => () => { paused = v; };
+  show.addEventListener('pointerenter', hold(true));
+  show.addEventListener('pointerleave', hold(false));
+  show.addEventListener('focusin', hold(true));
+  show.addEventListener('focusout', hold(false));
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.4 }).observe(show);
+  setInterval(() => { if (visible && !paused && !document.hidden) go(index() >= last() ? 0 : index() + 1); }, 3500);
+});
