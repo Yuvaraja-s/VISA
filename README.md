@@ -24,8 +24,8 @@ Upload the `dist/` folder to any static host (Netlify, Vercel, cPanel, S3 and so
 
 | Page | What's on it |
 | --- | --- |
-| `index.html` | Hero with a liquid shader background and a cursor-following water droplet. Intro and stats. "What we offer" (5 solution areas). "How it works" scroll morph. Brand marquee. Particle universe ("Every drop matters."). Why choose us. Studio CTA. Callback CTA. |
-| `about.html` | Who we are, our story, mission, vision, values, partner brands, commitment. |
+| `index.html` | Hero with a liquid shader background and a cursor-following water droplet. Intro and stats. "What we offer" (5 solution areas), followed by "Dealers for top products" (partner logos). "How it works" scroll morph. Partner logos (water and safety). Particle universe ("Every drop matters."). Why choose us. Studio CTA. Callback CTA. |
+| `about.html` | Who we are, our story, mission, vision, values, commitment. |
 | `products.html` | Hub for the two divisions (Water Management and Safety). Old `products.html#…` links redirect to the new pages. |
 | `water.html` | Water Management: brand showroom (8 water brands), then brand tables and product ranges for purification (3M, AO Smith catalogues), heating (AO Smith catalogue, Racold), pumps (Grundfos, Mkawa) and rainwater (Wisy). |
 | `safety.html` | Industrial & Workplace Safety: safety brands (3M, Bison Life, Karam, Bata, Zain Safety, Hilson, ESAB, Delta Plus, GVS, Star Safe, Ansell), product range and enquiry. |
