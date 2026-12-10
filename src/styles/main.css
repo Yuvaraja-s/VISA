@@ -167,7 +167,7 @@ p { margin: 0 0 1em; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin: 30px 0 34px; }
 .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
 .hero-tags li { padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18); font-size: 0.88rem; font-weight: 600; backdrop-filter: blur(6px); }
-.hero-fallback { position: absolute; right: 6%; top: 50%; width: min(36vw, 420px); transform: translateY(-50%); color: var(--accent); opacity: 0.9; }
+.hero-fallback { position: absolute; right: 6%; top: 50%; width: min(36vw, 420px); transform: translateY(-50%); color: #63e3d6; opacity: 0.9; }
 .hero-scene.is-ready ~ .hero-fallback, .is-ready .hero-fallback { display: none; }
 .scroll-cue { position: absolute; left: 50%; bottom: 24px; width: 26px; height: 42px; margin-left: -13px; border: 2px solid rgba(255, 255, 255, 0.5); border-radius: 14px; }
 .scroll-cue::after { content: ''; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #fff; animation: cue 1.8s infinite; }

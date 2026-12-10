@@ -126,24 +126,47 @@ export async function mount(el, { reducedMotion, lowPower }) {
   fill.position.set(4, -3, 3);
   scene.add(key, rim, fill);
 
-  // ---- water droplet (teardrop lathe, tip up)
+  // ---- water droplet (tip up): a round sphere-like base whose sides taper
+  // smoothly into a sharp tip, the classic falling-drop silhouette.
   const profile = [];
-  for (let i = 0; i <= 64; i++) {
-    const th = Math.PI - (i / 64) * Math.PI; // bottom → tip
-    const radial = Math.sin(th) * Math.pow(Math.sin(th / 2), 1.1);
-    profile.push(new THREE.Vector2(Math.max(radial, 0.0001) * 1.05, Math.cos(th) * 1.25));
+  {
+    const T = 2.35; // tip height, in units of the base radius
+    const phi = Math.acos(1 / T); // where the tangent from the tip meets the base circle
+    const ARC = 48;
+    const CONE = 40;
+    for (let i = 0; i <= ARC; i++) {
+      const a = Math.PI - (Math.PI - phi) * (i / ARC); // bottom → shoulder
+      profile.push([Math.sin(a), Math.cos(a)]);
+    }
+    // Cubic Bézier from the shoulder to the tip: first handle follows the tangent
+    // (smooth join), second is pulled towards the axis (slender, pointed tip).
+    const p0 = [Math.sin(phi), Math.cos(phi)];
+    const p3 = [0, T];
+    const p1 = [p0[0] + (p3[0] - p0[0]) * 0.45, p0[1] + (p3[1] - p0[1]) * 0.45];
+    const p2 = [p0[0] * 0.126, T - (T - p0[1]) * 0.35];
+    for (let i = 1; i <= CONE; i++) {
+      const t = i / CONE;
+      const u = 1 - t;
+      const b0 = u * u * u, b1 = 3 * u * u * t, b2 = 3 * u * t * t, b3 = t * t * t;
+      profile.push([b0 * p0[0] + b1 * p1[0] + b2 * p2[0] + b3 * p3[0], b0 * p0[1] + b1 * p1[1] + b2 * p2[1] + b3 * p3[1]]);
+    }
   }
-  const dropGeo = new THREE.LatheGeometry(profile, lowPower ? 48 : 96);
+  const DROP_SCALE = 0.78;
+  const DROP_SHIFT = -(2.35 - 1) / 2; // centre the drop vertically
+  const dropPoints = profile.map(([x, y]) => new THREE.Vector2(Math.max(x, 0.0001) * DROP_SCALE, (y + DROP_SHIFT) * DROP_SCALE));
+  const dropGeo = new THREE.LatheGeometry(dropPoints, lowPower ? 48 : 128);
   const dropMat = lowPower
-    ? new THREE.MeshPhysicalMaterial({ color: '#4cc6e6', roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.85 })
+    ? new THREE.MeshPhysicalMaterial({ color: '#1fb8c4', roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.88 })
     : new THREE.MeshPhysicalMaterial({
-        color: '#e6f4ff',
+        color: '#e3fffb',
         roughness: 0.02,
         transmission: 1,
         thickness: 1.6,
         ior: 1.33,
-        attenuationColor: '#1aa7cf',
-        attenuationDistance: 1.8,
+        attenuationColor: '#63e3d6', // sea-water turquoise
+        attenuationDistance: 2.2,
+        emissive: '#0b8c95',
+        emissiveIntensity: 0.35,
         clearcoat: 1,
         specularIntensity: 1,
       });
@@ -156,7 +179,7 @@ export async function mount(el, { reducedMotion, lowPower }) {
       .replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
-        float w = sin(position.y * 5.0 + uWobble * 2.2) * 0.035 + sin(position.x * 7.0 - uWobble * 1.7) * 0.02;
+        float w = sin(position.y * 5.0 + uWobble * 2.2) * 0.02 + sin(position.x * 7.0 - uWobble * 1.7) * 0.012;
         transformed += normal * w * smoothstep(1.2, 0.2, position.y);`,
       );
   };
@@ -164,7 +187,7 @@ export async function mount(el, { reducedMotion, lowPower }) {
 
   // Small droplets orbiting the main one
   const orbit = new THREE.Group();
-  const small = new THREE.MeshPhysicalMaterial({ color: '#8fd0ff', roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.9 });
+  const small = new THREE.MeshPhysicalMaterial({ color: '#9fe8e6', roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.9 });
   for (let i = 0; i < 7; i++) {
     const m = new THREE.Mesh(new THREE.SphereGeometry(0.06 + (i % 3) * 0.035, 24, 16), small);
     const a = (i / 7) * Math.PI * 2;
