@@ -29,7 +29,7 @@ Upload the `dist/` folder to any static host (Netlify, Vercel, cPanel, S3 and so
 | `products.html` | Hub for the two divisions (Water Management and Safety). Old `products.html#…` links redirect to the new pages. |
 | `water.html` | Water Management: brand showroom (8 water brands), then brand tables and product ranges for purification (3M, AO Smith catalogues), heating (AO Smith catalogue, Racold), pumps (Grundfos, Mkawa) and rainwater (Wisy). |
 | `safety.html` | Industrial & Workplace Safety: safety brands (3M, Bison Life, Karam, Bata, Zain Safety, Hilson, ESAB, Delta Plus, GVS, Star Safe, Ansell), product range and enquiry. |
-| `configurator.html` | "Studio" configurator: RO purifier, water heater, pressure booster pump, safety helmet. |
+| `configurator.html` | "Studio" configurator: RO purifier, water heater, pressure booster pump, safety helmet. **Hidden for now:** not linked from any page and marked `noindex`. To bring it back, re-add the Studio links in the header/footer partials. |
 | `contact.html` | Address, phone, WhatsApp, email. Enquiry form. Google Map. |
 
 ## Logo and favicon
@@ -81,7 +81,7 @@ Upload the `dist/` folder to any static host (Netlify, Vercel, cPanel, S3 and so
 ## To confirm with the client before launch
 
 - [x] Years in business: 5+ years of water-treatment expertise
-- [ ] Safety brand logos in `public/brands/` are cropped from the client's brand sheet (low resolution). Swap in original artwork when available; Bison Life, Karam, Zain Safety and Hilson still show text names until logos arrive.
+- [ ] Brand logos live in `public/brands/`. Safety logos are cropped from the client's brand sheet (low resolution); the AO Smith logo is a one-colour version taken from the AO Smith catalogue. Swap in original artwork when available. Still showing text names until logos arrive: Racold, Kent, Conway, Grundfos, Mkawa, Wisy, Bison Life, Karam, Zain Safety, Hilson.
 - [ ] Confirm the final safety brand list on `safety.html` (Delta Plus, GVS, Star Safe and Ansell are kept from the earlier brand sheet; Stematic removed)
 - [ ] Business hours (placeholder comment in `contact.html`)
 - [ ] Social media links
