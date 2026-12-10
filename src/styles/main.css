@@ -154,9 +154,9 @@ p { margin: 0 0 1em; }
   min-height: min(880px, calc(100svh - var(--header-h) - 38px));
   display: flex; align-items: center;
   background:
-    radial-gradient(60% 80% at 75% 40%, rgba(8, 106, 216, 0.85), transparent 70%),
+    radial-gradient(60% 80% at 75% 40%, rgba(10, 163, 200, 0.85), transparent 70%),
     radial-gradient(50% 60% at 10% 90%, rgba(233, 162, 27, 0.18), transparent 70%),
-    linear-gradient(135deg, var(--blue-night), var(--blue-deep));
+    linear-gradient(135deg, #012a3f, #00648f);
 }
 .hero-scene { position: absolute; inset: 0; z-index: -1; }
 .hero-scene canvas { width: 100%; height: 100%; }
@@ -638,4 +638,47 @@ input[type='range'] { width: 100%; accent-color: var(--blue); }
   .partner-grid li { padding: 16px; }
   .partner-grid b { font-size: 1.1rem; }
   .partner-grid span { font-size: 0.82rem; }
+}
+
+/* safety brand logos */
+.partner-grid li.has-logo { justify-items: center; text-align: center; gap: 10px; padding: 20px 18px 18px; }
+.brand-logo { display: grid; place-items: center; height: 64px; width: 100%; }
+.brand-logo img { max-height: 64px; max-width: min(180px, 100%); width: auto; height: auto; object-fit: contain; }
+.brand-logo-text b { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.01em; color: var(--blue-deep); line-height: 1.1; }
+@media (max-width: 899px) {
+  .brand-logo { height: 48px; }
+  .brand-logo img { max-height: 48px; }
+  .brand-logo-text b { font-size: 1.1rem; }
+}
+
+/* home brand strip: logos in each box */
+.marquee li { display: grid; place-items: center; height: 88px; min-width: 170px; padding: 0 30px; }
+.marquee li.is-logo img { max-height: 48px; max-width: 150px; width: auto; height: auto; object-fit: contain; }
+
+/* brand tables: brand logos sit outside the table, one per row */
+.table-wrap:has(.brand-table-logos) { border: 0; border-radius: 0; background: none; overflow-x: auto; }
+.brand-table-logos { border-collapse: separate; border-spacing: 0; }
+.brand-table-logos .brand-cell { width: 190px; padding: 14px 26px 14px 0; border: 0; background: transparent; vertical-align: middle; text-align: center; }
+.brand-table-logos thead .brand-cell { background: transparent; }
+.brand-table-logos tbody tr:hover { background: none; }
+.brand-table-logos tbody tr:hover td { background: #f7f9fe; }
+.brand-table-logos .brand-cell img { display: block; margin: 0 auto; max-height: 52px; max-width: 150px; width: auto; height: auto; object-fit: contain; }
+.brand-table-logos .brand-cell b { font-size: 1.35rem; font-weight: 800; color: var(--blue-deep); }
+.brand-table-logos td, .brand-table-logos thead th { background: #fff; vertical-align: middle; }
+.brand-table-logos thead th { background: var(--blue-soft); border-top: 1px solid var(--line); }
+.brand-table-logos thead th:nth-child(2) { border-left: 1px solid var(--line); border-top-left-radius: 16px; }
+.brand-table-logos thead th:last-child { border-right: 1px solid var(--line); border-top-right-radius: 16px; }
+.brand-table-logos tbody td:nth-child(2) { border-left: 1px solid var(--line); }
+.brand-table-logos tbody td:last-child { border-right: 1px solid var(--line); }
+.brand-table-logos tbody tr:last-child td { border-bottom: 1px solid var(--line); }
+.brand-table-logos tbody tr:last-child td:nth-child(2) { border-bottom-left-radius: 16px; }
+.brand-table-logos tbody tr:last-child td:last-child { border-bottom-right-radius: 16px; }
+@media (max-width: 640px) {
+  .brand-table-logos, .brand-table-logos tbody { display: block; }
+  .brand-table-logos tbody tr { display: grid; grid-template-columns: 1fr; gap: 6px; margin-bottom: 12px; padding: 16px 18px; border: 1px solid var(--line) !important; border-radius: 16px; background: #fff; }
+  .brand-table-logos tbody tr:last-child { margin-bottom: 0; }
+  .brand-table-logos .brand-cell { width: auto; padding: 0 0 6px; text-align: left; }
+  .brand-table-logos .brand-cell img { margin: 0; max-height: 38px; max-width: 130px; }
+  .brand-table-logos .brand-cell b { font-size: 1.15rem; }
+  .brand-table-logos tbody td, .brand-table-logos tbody tr:last-child td { border: 0 !important; border-radius: 0 !important; background: none !important; }
 }

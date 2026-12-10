@@ -102,9 +102,9 @@ export async function mount(el, { reducedMotion, lowPower }) {
           uMouse: { value: new THREE.Vector2(0.7, 0.5) },
           uMouseForce: { value: 0 },
           uRipples: { value: Array.from({ length: RIPPLES }, () => new THREE.Vector3(0, 0, -10)) },
-          cNight: { value: new THREE.Color('#031a4a') },
-          cDeep: { value: new THREE.Color('#002fa6') },
-          cBlue: { value: new THREE.Color('#086ad8') },
+          cNight: { value: new THREE.Color('#012a3f') },
+          cDeep: { value: new THREE.Color('#00648f') },
+          cBlue: { value: new THREE.Color('#0aa3c8') },
           cAmber: { value: new THREE.Color('#e9a21b') },
         },
       }),
@@ -122,7 +122,7 @@ export async function mount(el, { reducedMotion, lowPower }) {
   key.position.set(3, 5, 6);
   const rim = new THREE.PointLight('#e9a21b', 30, 20);
   rim.position.set(-4, 1, -2);
-  const fill = new THREE.PointLight('#4da3ff', 25, 20);
+  const fill = new THREE.PointLight('#4cc6e6', 25, 20);
   fill.position.set(4, -3, 3);
   scene.add(key, rim, fill);
 
@@ -135,14 +135,14 @@ export async function mount(el, { reducedMotion, lowPower }) {
   }
   const dropGeo = new THREE.LatheGeometry(profile, lowPower ? 48 : 96);
   const dropMat = lowPower
-    ? new THREE.MeshPhysicalMaterial({ color: '#4fb3ff', roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.85 })
+    ? new THREE.MeshPhysicalMaterial({ color: '#4cc6e6', roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.85 })
     : new THREE.MeshPhysicalMaterial({
         color: '#e6f4ff',
         roughness: 0.02,
         transmission: 1,
         thickness: 1.6,
         ior: 1.33,
-        attenuationColor: '#2a9df4',
+        attenuationColor: '#1aa7cf',
         attenuationDistance: 1.8,
         clearcoat: 1,
         specularIntensity: 1,
