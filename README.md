@@ -82,7 +82,7 @@ Upload the `dist/` folder to any static host (Netlify, Vercel, cPanel, S3 and so
 
 - [x] Years in business: 5+ years of water-treatment expertise
 - [ ] Brand logos live in `public/brands/`. Safety logos are cropped from the client's brand sheet (low resolution); the AO Smith logo is a one-colour version taken from the AO Smith catalogue. Swap in original artwork when available. Racold, Kent and Wisy are the official SVGs from the brands' websites; Karam, Mkawa and Zain Safety are the logo images from their official websites. Still showing text names until logos arrive: Conway, Grundfos, Bison Life, Hilson.
-- [ ] Product photos in `public/products/` (used in the 3M and AO Smith slideshows on the Water Management page) are cut out of the 3M Water Filtration and AO Smith water heater catalogues. Swap in high-resolution brand images when available, and confirm the AO Smith slides should link to AO Smith's website.
+- [ ] Product photos in `public/products/` power the Water Management slideshows: 3M and AO Smith images are cut out of their catalogues; Mkawa and Wisy images are from their official websites. Grundfos has no product photos yet. Swap in high-resolution brand images when available, and confirm the AO Smith slides should link to AO Smith's website.
 - [ ] Confirm the final safety brand list on `safety.html` (Delta Plus, GVS, Star Safe and Ansell are kept from the earlier brand sheet; Stematic removed)
 - [ ] Business hours (placeholder comment in `contact.html`)
 - [ ] Social media links
