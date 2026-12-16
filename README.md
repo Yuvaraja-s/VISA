@@ -28,7 +28,7 @@ Upload the `dist/` folder to any static host (Netlify, Vercel, cPanel, S3 and so
 | `about.html` | Who we are, our story, mission, vision, values, commitment. |
 | `products.html` | Hub for the two divisions (Water Management and Safety). Old `products.html#…` links redirect to the new pages. |
 | `water.html` | Water Management: brand showroom (8 water brands), then brand tables and product ranges for purification (3M, AO Smith catalogues), heating (AO Smith catalogue, Racold), pumps (Grundfos, Mkawa) and rainwater (Wisy). |
-| `safety.html` | Industrial & Workplace Safety: safety brands (3M, Bison Life, Karam, Bata, Zain Safety, Hilson, ESAB, Delta Plus, GVS, Star Safe, Ansell), product range and enquiry. |
+| `safety.html` | Industrial & Workplace Safety: safety brands (3M, Bison Life, Karam, Bata, Zain Safety, Hillson, ESAB, Delta Plus, GVS, Star Safe, Ansell), product range and enquiry. |
 | `configurator.html` | "Studio" configurator: RO purifier, water heater, pressure booster pump, safety helmet. **Hidden for now:** not linked from any page and marked `noindex`. To bring it back, re-add the Studio links in the header/footer partials. |
 | `contact.html` | Address, phone, WhatsApp, email. Enquiry form. Google Map. |
 
@@ -81,7 +81,7 @@ Upload the `dist/` folder to any static host (Netlify, Vercel, cPanel, S3 and so
 ## To confirm with the client before launch
 
 - [x] Years in business: 5+ years of water-treatment expertise
-- [ ] Brand logos live in `public/brands/`. Safety logos are cropped from the client's brand sheet (low resolution); the AO Smith logo is a one-colour version taken from the AO Smith catalogue. Swap in original artwork when available. Racold, Kent and Wisy are the official SVGs from the brands' websites; Karam, Mkawa and Zain Safety are the logo images from their official websites. Still showing text names until logos arrive: Conway, Grundfos, Bison Life, Hilson.
+- [ ] Brand logos live in `public/brands/`. Safety logos are cropped from the client's brand sheet (low resolution); the AO Smith logo is a one-colour version taken from the AO Smith catalogue. Swap in original artwork when available. Racold, Kent and Wisy are the official SVGs from the brands' websites; Karam, Mkawa, Zain Safety, Bison Life and Hillson are the logo images from their official websites. Still showing text names until logos arrive: Conway, Grundfos.
 - [ ] Product photos in `public/products/` power the Water Management slideshows: 3M and AO Smith images are cut out of their catalogues; Mkawa and Wisy images are from their official websites. Grundfos has no product photos yet. Section banners in `public/scenes/` come from the 3M and AO Smith catalogues and the Mkawa and Wisy websites. Swap in high-resolution brand images when available, and confirm the AO Smith slides should link to AO Smith's website.
 - [ ] Confirm the final safety brand list on `safety.html` (Delta Plus, GVS, Star Safe and Ansell are kept from the earlier brand sheet; Stematic removed)
 - [ ] Business hours (placeholder comment in `contact.html`)
